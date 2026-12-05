@@ -1,5 +1,7 @@
 # 🧠 DSSE-Net with residual connections
 
+**Zenodo:** [v1.0 residual-free checkpoint archive · DOI 10.5281/zenodo.22713083](https://doi.org/10.5281/zenodo.22713083)
+
 DSSE-Net is a compact PyTorch classifier for meningioma, glioma, and pituitary tumors on contrast-enhanced T1-weighted MRI slices. This repository evaluates the architecture with residual connections under stratified, patient-disjoint 5×5 nested cross-validation.
 
 ## Model and evaluation
