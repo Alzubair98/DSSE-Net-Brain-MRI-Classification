@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.36266540874926223,
+    "peak_gpu_memory_mb": 346.40771484375,
+    "throughput_images_per_second": 2757.3625051496847,
+    "timed_batches": 20,
+    "timed_samples": 636
+  },
+  "model_complexity": {
+    "flops": 410519328.0,
+    "gflops": 0.410519328,
+    "profiled_parameters": 3903891,
+    "total_parameters": 3903891,
+    "trainable_parameters": 3903891
+  },
+  "model_label": "RegNet-Y-400MF",
+  "model_name": "regnet_y_400mf",
+  "outer_fold": 3,
+  "patient_level": {
+    "accuracy": 0.9148936170212766,
+    "balanced_accuracy": 0.9100529100529101,
+    "cohen_kappa": 0.8708791208791209,
+    "expected_calibration_error_10_bins": 0.06776334497306197,
+    "macro_f1": 0.9136302294197032,
+    "macro_precision": 0.9222222222222222,
+    "macro_recall": 0.9100529100529101,
+    "macro_roc_auc_ovr": 0.9836791560929492,
+    "matthews_correlation_coefficient": 0.8733080614817074,
+    "multiclass_brier_score": 0.11092077197116697,
+    "negative_log_likelihood": 0.22806338543493734,
+    "samples": 47,
+    "weighted_f1": 0.9138599362563528,
+    "weighted_precision": 0.9177304964539007,
+    "weighted_recall": 0.9148936170212766,
+    "weighted_roc_auc_ovr": 0.9834589475088376
+  },
+  "slice_level": {
+    "accuracy": 0.9440559440559441,
+    "balanced_accuracy": 0.916056166056166,
+    "cohen_kappa": 0.9108166049503021,
+    "expected_calibration_error_10_bins": 0.0180453402034536,
+    "macro_f1": 0.9285577370683753,
+    "macro_precision": 0.9478822279311876,
+    "macro_recall": 0.916056166056166,
+    "macro_roc_auc_ovr": 0.9950645277280938,
+    "matthews_correlation_coefficient": 0.9124375058120698,
+    "multiclass_brier_score": 0.08008243832682858,
+    "negative_log_likelihood": 0.1457772785363513,
+    "samples": 572,
+    "weighted_f1": 0.9421780060077931,
+    "weighted_precision": 0.9447377968044572,
+    "weighted_recall": 0.9440559440559441,
+    "weighted_roc_auc_ovr": 0.9954652292732352
+  }
+}

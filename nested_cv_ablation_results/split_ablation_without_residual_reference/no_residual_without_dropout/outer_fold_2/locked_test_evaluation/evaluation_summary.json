@@ -1,0 +1,55 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.37504952356574084,
+    "peak_gpu_memory_mb": 322.4013671875,
+    "throughput_images_per_second": 2666.3145455901754,
+    "timed_batches": 20,
+    "timed_samples": 630
+  },
+  "model_complexity": {
+    "flops": 299073184.0,
+    "gflops": 0.299073184,
+    "profiled_parameters": 287881,
+    "total_parameters": 287881,
+    "trainable_parameters": 287881
+  },
+  "outer_fold": 2,
+  "patient_level": {
+    "accuracy": 0.9148936170212766,
+    "balanced_accuracy": 0.9153439153439153,
+    "cohen_kappa": 0.8719346049046321,
+    "expected_calibration_error_10_bins": 0.05192220714697179,
+    "macro_f1": 0.9155354449472096,
+    "macro_precision": 0.9298245614035089,
+    "macro_recall": 0.9153439153439153,
+    "macro_roc_auc_ovr": 0.9978354978354979,
+    "matthews_correlation_coefficient": 0.8791341495710792,
+    "multiclass_brier_score": 0.10459971938140421,
+    "negative_log_likelihood": 0.18146457739003982,
+    "samples": 47,
+    "weighted_f1": 0.9170116491768556,
+    "weighted_precision": 0.9328107502799553,
+    "weighted_recall": 0.9148936170212766,
+    "weighted_roc_auc_ovr": 0.9980657640232108
+  },
+  "slice_level": {
+    "accuracy": 0.9492063492063492,
+    "balanced_accuracy": 0.9396142472583575,
+    "cohen_kappa": 0.9183236909912976,
+    "expected_calibration_error_10_bins": 0.025494059597383642,
+    "macro_f1": 0.939991871494683,
+    "macro_precision": 0.9404172585263355,
+    "macro_recall": 0.9396142472583575,
+    "macro_roc_auc_ovr": 0.9922882496844555,
+    "matthews_correlation_coefficient": 0.9183497354216573,
+    "multiclass_brier_score": 0.08550809480077057,
+    "negative_log_likelihood": 0.1764133341329172,
+    "samples": 630,
+    "weighted_f1": 0.9491623788294702,
+    "weighted_precision": 0.9491651694177436,
+    "weighted_recall": 0.9492063492063492,
+    "weighted_roc_auc_ovr": 0.993384048688193
+  },
+  "variant_name": "no_residual_without_dropout"
+}

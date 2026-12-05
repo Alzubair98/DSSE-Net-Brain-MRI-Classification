@@ -1,0 +1,2 @@
+outer_fold,candidate_name,mean_inner_validation_macro_f1,std_inner_validation_macro_f1,median_best_epoch,minimum_best_epoch,maximum_best_epoch,training_config_sha256
+0,res_no_augmentation,0.9180636250175592,0.01749166603602781,35.0,18,49,1d3d4b20cd451ecf97fcba338885bbdb5f883c315e79daa6d8a7d97be5613c9e

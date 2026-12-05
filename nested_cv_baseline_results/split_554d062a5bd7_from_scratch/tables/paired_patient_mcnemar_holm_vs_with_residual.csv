@@ -1,0 +1,6 @@
+comparison,baseline_model,patients,both_correct,primary_correct_baseline_wrong,primary_wrong_baseline_correct,both_wrong,discordant_pairs,mcnemar_statistic,raw_p_value,holm_adjusted_p_value,significant_after_holm_0_05
+with_residual_vs_resnet50,resnet50,233,176,36,4,17,40,4.0,1.8570244719740003e-07,9.285122359870002e-07,True
+with_residual_vs_densenet121,densenet121,233,170,42,9,12,51,9.0,3.3888279489246997e-06,1.3555311795698799e-05,True
+with_residual_vs_mobilenet_v3_large,mobilenet_v3_large,233,191,21,9,12,30,9.0,0.042773945257067694,0.1283218357712031,False
+with_residual_vs_efficientnet_b0,efficientnet_b0,233,199,13,9,12,22,9.0,0.5234670639038086,0.5234670639038086,False
+with_residual_vs_regnet_y_400mf,regnet_y_400mf,233,198,14,6,15,20,6.0,0.11531829833984375,0.2306365966796875,False

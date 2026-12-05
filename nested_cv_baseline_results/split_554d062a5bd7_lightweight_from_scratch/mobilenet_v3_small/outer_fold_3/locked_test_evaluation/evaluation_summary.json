@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.12250172974448065,
+    "peak_gpu_memory_mb": 144.2099609375,
+    "throughput_images_per_second": 8163.150039479791,
+    "timed_batches": 20,
+    "timed_samples": 636
+  },
+  "model_complexity": {
+    "flops": 57844344.0,
+    "gflops": 0.057844344,
+    "profiled_parameters": 1520643,
+    "total_parameters": 1520643,
+    "trainable_parameters": 1520643
+  },
+  "model_label": "MobileNetV3-Small",
+  "model_name": "mobilenet_v3_small",
+  "outer_fold": 3,
+  "patient_level": {
+    "accuracy": 0.9148936170212766,
+    "balanced_accuracy": 0.9153439153439153,
+    "cohen_kappa": 0.8720217835262083,
+    "expected_calibration_error_10_bins": 0.10026383980421097,
+    "macro_f1": 0.9130520895226777,
+    "macro_precision": 0.9188034188034188,
+    "macro_recall": 0.9153439153439153,
+    "macro_roc_auc_ovr": 0.9919225091638885,
+    "matthews_correlation_coefficient": 0.8761978102801479,
+    "multiclass_brier_score": 0.1467555397364676,
+    "negative_log_likelihood": 0.28701060882234325,
+    "samples": 47,
+    "weighted_f1": 0.9153613734339642,
+    "weighted_precision": 0.9238952536824877,
+    "weighted_recall": 0.9148936170212766,
+    "weighted_roc_auc_ovr": 0.9916405433646812
+  },
+  "slice_level": {
+    "accuracy": 0.8321678321678322,
+    "balanced_accuracy": 0.8315781440781441,
+    "cohen_kappa": 0.7356797658701889,
+    "expected_calibration_error_10_bins": 0.08971492383833155,
+    "macro_f1": 0.8354331870786337,
+    "macro_precision": 0.8437297049893281,
+    "macro_recall": 0.8315781440781441,
+    "macro_roc_auc_ovr": 0.9547500973687221,
+    "matthews_correlation_coefficient": 0.7379975092734247,
+    "multiclass_brier_score": 0.249385994718141,
+    "negative_log_likelihood": 0.48939362501529754,
+    "samples": 572,
+    "weighted_f1": 0.8324048112181238,
+    "weighted_precision": 0.8370583192917408,
+    "weighted_recall": 0.8321678321678322,
+    "weighted_roc_auc_ovr": 0.9491069418666618
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.3741992035200389,
+    "peak_gpu_memory_mb": 358.66552734375,
+    "throughput_images_per_second": 2672.3734059109206,
+    "timed_batches": 20,
+    "timed_samples": 627
+  },
+  "model_complexity": {
+    "flops": 417744672.0,
+    "gflops": 0.417744672,
+    "profiled_parameters": 3904467,
+    "total_parameters": 3904467,
+    "trainable_parameters": 3904467
+  },
+  "model_label": "RegNet-Y-400MF",
+  "model_name": "regnet_y_400mf",
+  "outer_fold": 4,
+  "patient_level": {
+    "accuracy": 0.9565217391304348,
+    "balanced_accuracy": 0.9649122807017544,
+    "cohen_kappa": 0.9328467153284672,
+    "expected_calibration_error_10_bins": 0.0412191770525298,
+    "macro_f1": 0.9629629629629629,
+    "macro_precision": 0.9649122807017544,
+    "macro_recall": 0.9649122807017544,
+    "macro_roc_auc_ovr": 0.9973481897968571,
+    "matthews_correlation_coefficient": 0.9355783308931186,
+    "multiclass_brier_score": 0.06392691117361463,
+    "negative_log_likelihood": 0.11033971323159662,
+    "samples": 46,
+    "weighted_f1": 0.9565217391304348,
+    "weighted_precision": 0.9610983981693364,
+    "weighted_recall": 0.9565217391304348,
+    "weighted_roc_auc_ovr": 0.9968904436670555
+  },
+  "slice_level": {
+    "accuracy": 0.9512605042016806,
+    "balanced_accuracy": 0.9634851125310931,
+    "cohen_kappa": 0.9248331561797557,
+    "expected_calibration_error_10_bins": 0.030784556573017853,
+    "macro_f1": 0.9527088160653205,
+    "macro_precision": 0.9458159158895807,
+    "macro_recall": 0.9634851125310931,
+    "macro_roc_auc_ovr": 0.992670465551532,
+    "matthews_correlation_coefficient": 0.9271345624249336,
+    "multiclass_brier_score": 0.08358227463268257,
+    "negative_log_likelihood": 0.2156743996545192,
+    "samples": 595,
+    "weighted_f1": 0.9513807827003692,
+    "weighted_precision": 0.9555461963791042,
+    "weighted_recall": 0.9512605042016806,
+    "weighted_roc_auc_ovr": 0.991908651617793
+  }
+}

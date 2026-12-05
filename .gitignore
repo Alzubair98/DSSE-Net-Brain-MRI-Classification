@@ -1,7 +1,7 @@
 # -----------------------------------------------------------------------------
 # DSSE-Net repository ignore rules.
 # The contents of the local zubNet-A directory are the repository root.
-# Keep source code, compact manifests, OOF summaries, and publication figures.
+# Keep source code, reproducibility manifests, and compact OOF artifacts.
 # Exclude raw data, materialized folds, checkpoints, caches, and legacy outputs.
 # Matching untracked files are excluded when staging with `git add .`.
 # Rules starting with ! intentionally allow selected files to be committed.
@@ -80,7 +80,8 @@ Desktop.ini
 *.zip
 
 # Per-fold evaluation images are reproducible from the compact OOF artifacts.
-**/locked_test_evaluation/
+**/locked_test_evaluation/*
+!**/locked_test_evaluation/evaluation_summary.json
 **/predictions/
 
 # Legacy single-split notebooks and outputs retained locally for reference.
@@ -90,13 +91,8 @@ Desktop.ini
 /train_patient_ids.json
 /test_patient_ids.json
 
-# The original residual-based ablation folders are superseded by the
-# residual-free-reference study. The selected model itself is retained below.
-/nested_cv_ablation_results/split_ablation/standard_convolution/
-/nested_cv_ablation_results/split_ablation/without_dropout/
-/nested_cv_ablation_results/split_ablation/without_se/
-/nested_cv_ablation_results/split_ablation/without_vertical_flip/
-/nested_cv_ablation_results/split_ablation/tables/
+# Preserve compact results for the original residual-reference ablations.
+/nested_cv_ablation_results/split_ablation_residual_rerun/
 
 # Retain only the two figures used by the cleaned notebook/README and their
 # representative-sample manifest. Older cross-fold and CAM-method experiments
@@ -106,9 +102,21 @@ Desktop.ini
 !/nested_cv_ablation_results/split_ablation/without_residual/figures/gradcam_representative_oof.png
 !/nested_cv_ablation_results/split_ablation/without_residual/figures/gradcam_representative_oof_selection.csv
 
-# Legacy with-residual learning-curve figures can be regenerated from the
+# Residual learning-curve figures can be regenerated from the
 # retained history.csv files with export_ablation_learning_curves.py.
 /nested_cv_results/split_554d062a5bd7/figures/
+
+# Local generated outputs and submission-only assets
+/generated/
+/prepare_supplementary_revision_figures.py
+/publication_figures/
+*.tex
+*.bib
+*.bbl
+*.bst
+*.cls
+*.pdf
+*.docx
 
 # Temporary logs and local scratch files
 *.log

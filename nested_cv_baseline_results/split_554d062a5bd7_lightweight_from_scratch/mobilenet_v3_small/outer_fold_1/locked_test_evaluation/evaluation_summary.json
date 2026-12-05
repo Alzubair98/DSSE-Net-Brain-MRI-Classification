@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.1846982788510259,
+    "peak_gpu_memory_mb": 143.9833984375,
+    "throughput_images_per_second": 5414.235618332864,
+    "timed_batches": 20,
+    "timed_samples": 639
+  },
+  "model_complexity": {
+    "flops": 57844344.0,
+    "gflops": 0.057844344,
+    "profiled_parameters": 1520643,
+    "total_parameters": 1520643,
+    "trainable_parameters": 1520643
+  },
+  "model_label": "MobileNetV3-Small",
+  "model_name": "mobilenet_v3_small",
+  "outer_fold": 1,
+  "patient_level": {
+    "accuracy": 0.8913043478260869,
+    "balanced_accuracy": 0.8923632610939113,
+    "cohen_kappa": 0.8313782991202345,
+    "expected_calibration_error_10_bins": 0.08583893913951628,
+    "macro_f1": 0.8936285936285936,
+    "macro_precision": 0.8958333333333334,
+    "macro_recall": 0.8923632610939113,
+    "macro_roc_auc_ovr": 0.9754897677293677,
+    "matthews_correlation_coefficient": 0.8319902764879695,
+    "multiclass_brier_score": 0.14787963345187558,
+    "negative_log_likelihood": 0.24401047828256314,
+    "samples": 46,
+    "weighted_f1": 0.8917097395358266,
+    "weighted_precision": 0.8932065217391304,
+    "weighted_recall": 0.8913043478260869,
+    "weighted_roc_auc_ovr": 0.9722291631961796
+  },
+  "slice_level": {
+    "accuracy": 0.8977035490605428,
+    "balanced_accuracy": 0.8854894155912166,
+    "cohen_kappa": 0.8415406427221173,
+    "expected_calibration_error_10_bins": 0.06114655609556928,
+    "macro_f1": 0.8836752598919144,
+    "macro_precision": 0.8821507760532151,
+    "macro_recall": 0.8854894155912166,
+    "macro_roc_auc_ovr": 0.9809294617673192,
+    "matthews_correlation_coefficient": 0.8417189079927226,
+    "multiclass_brier_score": 0.1500134220724938,
+    "negative_log_likelihood": 0.3220836342829214,
+    "samples": 479,
+    "weighted_f1": 0.8976903811602279,
+    "weighted_precision": 0.8980037402385791,
+    "weighted_recall": 0.8977035490605428,
+    "weighted_roc_auc_ovr": 0.982803179800091
+  }
+}

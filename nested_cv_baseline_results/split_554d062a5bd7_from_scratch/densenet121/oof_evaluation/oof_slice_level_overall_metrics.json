@@ -1,0 +1,18 @@
+{
+  "accuracy": 0.7963152507676561,
+  "balanced_accuracy": 0.7858290607557455,
+  "cohen_kappa": 0.6826551742524073,
+  "expected_calibration_error_10_bins": 0.12975140066303775,
+  "macro_f1": 0.791011660844695,
+  "macro_precision": 0.8041086071474614,
+  "macro_recall": 0.7858290607557455,
+  "macro_roc_auc_ovr": 0.9293226583263466,
+  "matthews_correlation_coefficient": 0.6849372573261878,
+  "multiclass_brier_score": 0.33073689620225544,
+  "negative_log_likelihood": 0.7971657319827771,
+  "samples": 2931,
+  "weighted_f1": 0.796448694106125,
+  "weighted_precision": 0.8028584228535712,
+  "weighted_recall": 0.7963152507676561,
+  "weighted_roc_auc_ovr": 0.9277836105790652
+}

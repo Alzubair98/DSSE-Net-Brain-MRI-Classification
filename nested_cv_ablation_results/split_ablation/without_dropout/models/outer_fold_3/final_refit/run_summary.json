@@ -1,0 +1,37 @@
+{
+  "checkpoint_path": "nested_cv_ablation_results/split_ablation/without_dropout/models/outer_fold_3/final_refit/final_model.pt",
+  "crop_config_sha256": "a240fed604b98ac9d65e72c916307a01207740c22cea1ecd7f54acdc59691f29",
+  "development_images": 2359,
+  "history_path": "nested_cv_ablation_results/split_ablation/without_dropout/models/outer_fold_3/final_refit/history.csv",
+  "locked_test_images": 572,
+  "model_seed": 500045,
+  "outer_fold": 3,
+  "refit_epochs": 27,
+  "split_assignment_sha256": "554d062a5bd78bc4c2e014e2d53f44d4f5aeb243d2a52a61302bdb90a75d8ea3",
+  "training_config": {
+    "batch_size": 32,
+    "epochs": 50,
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "monitor": "macro_f1",
+    "name": "fixed_paper_settings",
+    "optimizer": "Adam",
+    "reproducibility_revision": "cublas_workspace_4096_8_v1",
+    "weight_decay": 0.0001
+  },
+  "training_config_sha256": "d468342c19c193b991b312bfa200b1209f4fd26b3d9c25c2a35c292c51238cd6",
+  "training_seconds": 211.39315449993592,
+  "variant_config": {
+    "block_dropout": 0.0,
+    "description": "Block and classifier-head dropout are disabled.",
+    "head_dropout": 0.0,
+    "label": "Without dropout",
+    "use_depthwise": true,
+    "use_residual": true,
+    "use_se": true,
+    "use_vertical_flip": true
+  },
+  "variant_config_sha256": "2c24a87e2b2f7db4290160c0c6f1d30a57a462b927818a76fb45b00693a058bc",
+  "variant_label": "Without dropout",
+  "variant_name": "without_dropout"
+}

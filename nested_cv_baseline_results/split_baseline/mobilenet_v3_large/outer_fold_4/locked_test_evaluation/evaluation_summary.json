@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.20633141979563274,
+    "peak_gpu_memory_mb": 335.1669921875,
+    "throughput_images_per_second": 4846.5716030572585,
+    "timed_batches": 20,
+    "timed_samples": 627
+  },
+  "model_complexity": {
+    "flops": 233562296.0,
+    "gflops": 0.233562296,
+    "profiled_parameters": 4205875,
+    "total_parameters": 4205875,
+    "trainable_parameters": 4205875
+  },
+  "model_label": "MobileNetV3-Large",
+  "model_name": "mobilenet_v3_large",
+  "outer_fold": 4,
+  "patient_level": {
+    "accuracy": 0.9565217391304348,
+    "balanced_accuracy": 0.9649122807017544,
+    "cohen_kappa": 0.9328467153284672,
+    "expected_calibration_error_10_bins": 0.058647386575354316,
+    "macro_f1": 0.9629629629629629,
+    "macro_precision": 0.9649122807017544,
+    "macro_recall": 0.9649122807017544,
+    "macro_roc_auc_ovr": 0.9973481897968571,
+    "matthews_correlation_coefficient": 0.9355783308931186,
+    "multiclass_brier_score": 0.06551231590650777,
+    "negative_log_likelihood": 0.10204051576732827,
+    "samples": 46,
+    "weighted_f1": 0.9565217391304348,
+    "weighted_precision": 0.9610983981693364,
+    "weighted_recall": 0.9565217391304348,
+    "weighted_roc_auc_ovr": 0.9968904436670553
+  },
+  "slice_level": {
+    "accuracy": 0.9596638655462185,
+    "balanced_accuracy": 0.9667335410219363,
+    "cohen_kappa": 0.937464692512842,
+    "expected_calibration_error_10_bins": 0.026726233184013688,
+    "macro_f1": 0.9605887831129464,
+    "macro_precision": 0.9565794849518624,
+    "macro_recall": 0.9667335410219363,
+    "macro_roc_auc_ovr": 0.9934419873879384,
+    "matthews_correlation_coefficient": 0.9386097221865727,
+    "multiclass_brier_score": 0.06781710529161514,
+    "negative_log_likelihood": 0.2089264694606765,
+    "samples": 595,
+    "weighted_f1": 0.9600772219968747,
+    "weighted_precision": 0.9625553859492053,
+    "weighted_recall": 0.9596638655462185,
+    "weighted_roc_auc_ovr": 0.9928519407706524
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.2111239167435594,
+    "peak_gpu_memory_mb": 335.1669921875,
+    "throughput_images_per_second": 4736.554794095853,
+    "timed_batches": 20,
+    "timed_samples": 623
+  },
+  "model_complexity": {
+    "flops": 233562296.0,
+    "gflops": 0.233562296,
+    "profiled_parameters": 4205875,
+    "total_parameters": 4205875,
+    "trainable_parameters": 4205875
+  },
+  "model_label": "MobileNetV3-Large",
+  "model_name": "mobilenet_v3_large",
+  "outer_fold": 0,
+  "patient_level": {
+    "accuracy": 0.9361702127659575,
+    "balanced_accuracy": 0.9444444444444445,
+    "cohen_kappa": 0.9037542662116042,
+    "expected_calibration_error_10_bins": 0.04604259657969856,
+    "macro_f1": 0.9345321345321346,
+    "macro_precision": 0.9338624338624338,
+    "macro_recall": 0.9444444444444445,
+    "macro_roc_auc_ovr": 0.9935542032905116,
+    "matthews_correlation_coefficient": 0.9081009678810192,
+    "multiclass_brier_score": 0.1123847943324679,
+    "negative_log_likelihood": 0.36136436780760267,
+    "samples": 47,
+    "weighted_f1": 0.9352094713796842,
+    "weighted_precision": 0.9434312732185073,
+    "weighted_recall": 0.9361702127659575,
+    "weighted_roc_auc_ovr": 0.992761066275373
+  },
+  "slice_level": {
+    "accuracy": 0.9419847328244275,
+    "balanced_accuracy": 0.9399684044233808,
+    "cohen_kappa": 0.9115443664174224,
+    "expected_calibration_error_10_bins": 0.04758266390776564,
+    "macro_f1": 0.9343612901985544,
+    "macro_precision": 0.9395921735030646,
+    "macro_recall": 0.9399684044233808,
+    "macro_roc_auc_ovr": 0.9847003291570721,
+    "matthews_correlation_coefficient": 0.9157068747761541,
+    "multiclass_brier_score": 0.10746602998505177,
+    "negative_log_likelihood": 0.5946045160041147,
+    "samples": 655,
+    "weighted_f1": 0.9413892659171177,
+    "weighted_precision": 0.950351717287323,
+    "weighted_recall": 0.9419847328244275,
+    "weighted_roc_auc_ovr": 0.986048608762327
+  }
+}

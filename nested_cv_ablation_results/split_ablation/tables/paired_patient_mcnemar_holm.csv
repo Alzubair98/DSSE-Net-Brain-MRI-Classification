@@ -1,0 +1,6 @@
+comparison,variant,patients,both_correct,full_correct_variant_wrong,full_wrong_variant_correct,both_wrong,discordant_pairs,mcnemar_statistic,raw_p_value,holm_adjusted_p_value,significant_after_holm_0_05
+full_dsse_net_vs_without_se,without_se,233,203,9,8,13,17,8.0,1.0,1.0,False
+full_dsse_net_vs_without_residual,without_residual,233,206,6,11,10,17,6.0,0.332305908203125,0.996917724609375,False
+full_dsse_net_vs_standard_convolution,standard_convolution,233,195,17,7,14,24,7.0,0.06391465663909912,0.2556586265563965,False
+full_dsse_net_vs_without_dropout,without_dropout,233,191,21,7,14,28,7.0,0.012540951371192932,0.06270475685596466,False
+full_dsse_net_vs_without_vertical_flip,without_vertical_flip,233,204,8,10,11,18,8.0,0.8145294189453125,1.0,False

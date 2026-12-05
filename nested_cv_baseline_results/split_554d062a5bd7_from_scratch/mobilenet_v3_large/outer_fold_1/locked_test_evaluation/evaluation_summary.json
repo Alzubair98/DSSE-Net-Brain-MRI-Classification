@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.1921151797119557,
+    "peak_gpu_memory_mb": 355.0673828125,
+    "throughput_images_per_second": 5205.210756897665,
+    "timed_batches": 20,
+    "timed_samples": 639
+  },
+  "model_complexity": {
+    "flops": 229949624.0,
+    "gflops": 0.229949624,
+    "profiled_parameters": 4205587,
+    "total_parameters": 4205587,
+    "trainable_parameters": 4205587
+  },
+  "model_label": "MobileNetV3-Large",
+  "model_name": "mobilenet_v3_large",
+  "outer_fold": 1,
+  "patient_level": {
+    "accuracy": 0.782608695652174,
+    "balanced_accuracy": 0.7922600619195047,
+    "cohen_kappa": 0.6681096681096681,
+    "expected_calibration_error_10_bins": 0.11213679106995307,
+    "macro_f1": 0.7664835164835164,
+    "macro_precision": 0.8084886128364389,
+    "macro_recall": 0.7922600619195047,
+    "macro_roc_auc_ovr": 0.9717128163357835,
+    "matthews_correlation_coefficient": 0.6922293182424863,
+    "multiclass_brier_score": 0.33275379113848885,
+    "negative_log_likelihood": 0.6496109630897118,
+    "samples": 46,
+    "weighted_f1": 0.7729335881509793,
+    "weighted_precision": 0.8325681879557116,
+    "weighted_recall": 0.782608695652174,
+    "weighted_roc_auc_ovr": 0.9710006108057082
+  },
+  "slice_level": {
+    "accuracy": 0.7599164926931107,
+    "balanced_accuracy": 0.8028822326884507,
+    "cohen_kappa": 0.6454318412955883,
+    "expected_calibration_error_10_bins": 0.16813223867826907,
+    "macro_f1": 0.7568203705503477,
+    "macro_precision": 0.7878970829434198,
+    "macro_recall": 0.8028822326884507,
+    "macro_roc_auc_ovr": 0.9636196122764136,
+    "matthews_correlation_coefficient": 0.6781894377992667,
+    "multiclass_brier_score": 0.40735897162318724,
+    "negative_log_likelihood": 1.1730959227519449,
+    "samples": 479,
+    "weighted_f1": 0.7492365837526187,
+    "weighted_precision": 0.8260152473245717,
+    "weighted_recall": 0.7599164926931107,
+    "weighted_roc_auc_ovr": 0.9670598923441249
+  }
+}

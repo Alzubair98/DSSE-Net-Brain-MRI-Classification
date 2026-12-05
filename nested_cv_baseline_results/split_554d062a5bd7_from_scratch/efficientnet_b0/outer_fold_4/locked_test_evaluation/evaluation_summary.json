@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.415013077968889,
+    "peak_gpu_memory_mb": 453.03759765625,
+    "throughput_images_per_second": 2409.562621240972,
+    "timed_batches": 20,
+    "timed_samples": 627
+  },
+  "model_complexity": {
+    "flops": 406643520.0,
+    "gflops": 0.40664352,
+    "profiled_parameters": 4010815,
+    "total_parameters": 4010815,
+    "trainable_parameters": 4010815
+  },
+  "model_label": "EfficientNet-B0",
+  "model_name": "efficientnet_b0",
+  "outer_fold": 4,
+  "patient_level": {
+    "accuracy": 0.9347826086956522,
+    "balanced_accuracy": 0.9473684210526315,
+    "cohen_kappa": 0.9004329004329005,
+    "expected_calibration_error_10_bins": 0.08293743735884915,
+    "macro_f1": 0.9316017316017317,
+    "macro_precision": 0.9259259259259259,
+    "macro_recall": 0.9473684210526315,
+    "macro_roc_auc_ovr": 0.9986740948984286,
+    "matthews_correlation_coefficient": 0.9050438426095662,
+    "multiclass_brier_score": 0.08957784406778214,
+    "negative_log_likelihood": 0.17335850477486173,
+    "samples": 46,
+    "weighted_f1": 0.9342744212309431,
+    "weighted_precision": 0.9432367149758455,
+    "weighted_recall": 0.9347826086956522,
+    "weighted_roc_auc_ovr": 0.9984452218335278
+  },
+  "slice_level": {
+    "accuracy": 0.9092436974789916,
+    "balanced_accuracy": 0.9138084658885409,
+    "cohen_kappa": 0.8596232152531413,
+    "expected_calibration_error_10_bins": 0.043645738830655784,
+    "macro_f1": 0.9059137533432725,
+    "macro_precision": 0.9000602855701246,
+    "macro_recall": 0.9138084658885409,
+    "macro_roc_auc_ovr": 0.9823039241176234,
+    "matthews_correlation_coefficient": 0.8608026612782881,
+    "multiclass_brier_score": 0.13832020565835557,
+    "negative_log_likelihood": 0.3155086474645165,
+    "samples": 595,
+    "weighted_f1": 0.9096757955405891,
+    "weighted_precision": 0.9122512139574421,
+    "weighted_recall": 0.9092436974789916,
+    "weighted_roc_auc_ovr": 0.9809783558448602
+  }
+}

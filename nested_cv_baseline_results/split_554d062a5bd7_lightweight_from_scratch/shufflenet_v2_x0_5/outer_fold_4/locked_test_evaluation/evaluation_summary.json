@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.4507116429385933,
+    "peak_gpu_memory_mb": 149.1220703125,
+    "throughput_images_per_second": 2218.713484923761,
+    "timed_batches": 20,
+    "timed_samples": 627
+  },
+  "model_complexity": {
+    "flops": 38132128.0,
+    "gflops": 0.038132128,
+    "profiled_parameters": 344435,
+    "total_parameters": 344435,
+    "trainable_parameters": 344435
+  },
+  "model_label": "ShuffleNetV2 x0.5",
+  "model_name": "shufflenet_v2_x0_5",
+  "outer_fold": 4,
+  "patient_level": {
+    "accuracy": 0.9565217391304348,
+    "balanced_accuracy": 0.9628482972136223,
+    "cohen_kappa": 0.9326500732064422,
+    "expected_calibration_error_10_bins": 0.07729528208195405,
+    "macro_f1": 0.9628482972136223,
+    "macro_precision": 0.9628482972136223,
+    "macro_recall": 0.9628482972136223,
+    "macro_roc_auc_ovr": 0.9959959247529085,
+    "matthews_correlation_coefficient": 0.9326500732064422,
+    "multiclass_brier_score": 0.09030587058980731,
+    "negative_log_likelihood": 0.17307681606027114,
+    "samples": 46,
+    "weighted_f1": 0.9565217391304348,
+    "weighted_precision": 0.9565217391304348,
+    "weighted_recall": 0.9565217391304348,
+    "weighted_roc_auc_ovr": 0.9953911932922428
+  },
+  "slice_level": {
+    "accuracy": 0.9042016806722689,
+    "balanced_accuracy": 0.9107509023836831,
+    "cohen_kappa": 0.8521636029972669,
+    "expected_calibration_error_10_bins": 0.048699003827286244,
+    "macro_f1": 0.9020014617264653,
+    "macro_precision": 0.8976405003754232,
+    "macro_recall": 0.9107509023836831,
+    "macro_roc_auc_ovr": 0.9846104460150954,
+    "matthews_correlation_coefficient": 0.8545347560632959,
+    "multiclass_brier_score": 0.1483223500019392,
+    "negative_log_likelihood": 0.27436850952312186,
+    "samples": 595,
+    "weighted_f1": 0.9052248679148958,
+    "weighted_precision": 0.9106134000202145,
+    "weighted_recall": 0.9042016806722689,
+    "weighted_roc_auc_ovr": 0.9844974665307988
+  }
+}

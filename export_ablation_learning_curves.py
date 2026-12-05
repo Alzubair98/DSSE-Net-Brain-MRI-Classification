@@ -1,14 +1,11 @@
-"""Export publication-ready learning curves from saved nested-CV histories.
-
-The script is read-only with respect to trained models. It aggregates the 25
-inner-fold histories (5 outer development sets x 5 inner folds) for each
-residual-free ablation configuration and writes figures/tables used by the
-Supplementary Material.
-"""
+"""Export learning curves from the saved inner folds of the residual study."""
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
+
+from summarize_results import ABLATIONS, MODEL, ORIGINAL_ABLATIONS, REFERENCE
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -16,42 +13,10 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parent
-OUTPUT_DIR = ROOT.parent / "supplementary_figures" / "learning_curves"
-
 VARIANTS = {
-    "Selected residual-free": ROOT
-    / "nested_cv_ablation_results"
-    / "split_ablation"
-    / "without_residual"
-    / "models",
-    "Add residual shortcuts": ROOT
-    / "nested_cv_results"
-    / "split_554d062a5bd7"
-    / "models",
-    "Remove vertical flip": ROOT
-    / "nested_cv_candidate_results"
-    / "DSSE_NET_No_Residual"
-    / "models",
-    "Remove SE attention": ROOT
-    / "nested_cv_ablation_results"
-    / "split_ablation_without_residual_reference"
-    / "no_residual_without_se"
-    / "models",
-    "Use standard 3x3 convolution": ROOT
-    / "nested_cv_ablation_results"
-    / "split_ablation_without_residual_reference"
-    / "no_residual_standard_convolution"
-    / "models",
-    "Remove dropout": ROOT
-    / "nested_cv_ablation_results"
-    / "split_ablation_without_residual_reference"
-    / "no_residual_without_dropout"
-    / "models",
-    "Remove all augmentation": ROOT
-    / "nested_cv_ablation_results"
-    / "split_ablation_without_residual_reference"
-    / "no_residual_without_augmentation"
-    / "models",
+    MODEL: ROOT / REFERENCE / "models",
+    **{label: ROOT / ABLATIONS / subdir / "models" for subdir, label in ORIGINAL_ABLATIONS.items()},
+    "Remove all augmentation": ROOT / ABLATIONS / "with_residual_without_augmentation/models",
 }
 
 METRICS = [
@@ -110,7 +75,7 @@ def draw_all_validation_curves(histories: pd.DataFrame, output_path: Path) -> No
     fig, axes = plt.subplots(2, 4, figsize=(13.2, 6.8), sharex=True, sharey=True)
     axes = axes.ravel()
 
-    for ax, label in zip(axes, VARIANTS):
+    for panel_index, (ax, label) in enumerate(zip(axes, VARIANTS)):
         subset = histories[histories["variant"] == label]
         for (_, _), run in subset.groupby(["outer_fold", "inner_fold"]):
             ax.plot(
@@ -118,100 +83,103 @@ def draw_all_validation_curves(histories: pd.DataFrame, output_path: Path) -> No
                 run["validation_macro_f1"],
                 color="#8fa8c7",
                 alpha=0.20,
-                linewidth=0.7,
+                linewidth=0.9,
             )
         mean_curve = subset.groupby("epoch")["validation_macro_f1"].mean()
         ax.plot(
             mean_curve.index,
             mean_curve.values,
             color="#173f6b",
-            linewidth=2.0,
+            linewidth=2.4,
             label="Mean of 25 inner runs",
         )
-        ax.set_title(label, fontsize=9)
+        ax.text(
+            0.035,
+            0.965,
+            f"({chr(ord('a') + panel_index)})",
+            transform=ax.transAxes,
+            ha="left",
+            va="top",
+            fontsize=20,
+            fontweight="bold",
+            bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.82},
+        )
         ax.set_ylim(0.15, 1.01)
         ax.grid(alpha=0.22, linewidth=0.5)
+        ax.tick_params(axis="both", labelsize=13)
 
     axes[-1].axis("off")
     for ax in axes[:4]:
-        ax.set_ylabel("Validation macro F1")
+        ax.set_ylabel("Validation macro F1", fontsize=15)
     for ax in axes[4:7]:
-        ax.set_xlabel("Epoch")
-    axes[0].legend(loc="lower right", fontsize=7, frameon=False)
-    fig.tight_layout()
+        ax.set_xlabel("Epoch", fontsize=15)
+    axes[0].legend(loc="lower right", fontsize=12, frameon=False)
+    fig.tight_layout(pad=1.0)
     fig.savefig(output_path, dpi=600, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
 def draw_selected_vs_standard(summary: pd.DataFrame, output_path: Path) -> None:
-    labels = ["Selected residual-free", "Use standard 3x3 convolution"]
+    labels = [MODEL, "Use standard 3x3 convolution"]
     colors = {
-        "Selected residual-free": "#0b6e4f",
+        MODEL: "#0b6e4f",
         "Use standard 3x3 convolution": "#b23a48",
     }
     panels = [
-        ("train_loss", "Training loss"),
-        ("validation_loss", "Validation loss"),
-        ("validation_accuracy", "Validation accuracy"),
-        ("validation_macro_f1", "Validation macro F1"),
+        "train_loss",
+        "validation_loss",
+        "validation_accuracy",
+        "validation_macro_f1",
     ]
 
     fig, axes = plt.subplots(2, 2, figsize=(9.5, 6.6), sharex=True)
-    for ax, (metric, title) in zip(axes.ravel(), panels):
+    for panel_index, (ax, metric) in enumerate(zip(axes.ravel(), panels)):
         for label in labels:
             curve = summary[summary["variant"] == label].sort_values("epoch")
             x = curve["epoch"].to_numpy(dtype=float)
             mean = curve[f"{metric}_mean"].to_numpy(dtype=float)
             std = curve[f"{metric}_std"].fillna(0).to_numpy(dtype=float)
-            ax.plot(x, mean, color=colors[label], linewidth=2.0, label=label)
+            ax.plot(x, mean, color=colors[label], linewidth=2.4, label=label)
             ax.fill_between(x, mean - std, mean + std, color=colors[label], alpha=0.14)
-        ax.set_title(title, fontsize=10)
+        ax.text(
+            0.035,
+            0.965,
+            f"({chr(ord('a') + panel_index)})",
+            transform=ax.transAxes,
+            ha="left",
+            va="top",
+            fontsize=18,
+            fontweight="bold",
+            bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.82},
+        )
         ax.grid(alpha=0.22, linewidth=0.5)
-        ax.set_xlabel("Epoch")
-    axes[0, 0].set_ylabel("Cross-entropy")
-    axes[0, 1].set_ylabel("Cross-entropy")
-    axes[1, 0].set_ylabel("Proportion")
-    axes[1, 1].set_ylabel("Score")
-    axes[0, 0].legend(loc="upper right", fontsize=8, frameon=False)
-    fig.tight_layout()
+        ax.set_xlabel("Epoch", fontsize=13)
+        ax.tick_params(axis="both", labelsize=11)
+    axes[0, 0].set_ylabel("Cross-entropy", fontsize=13)
+    axes[0, 1].set_ylabel("Cross-entropy", fontsize=13)
+    axes[1, 0].set_ylabel("Proportion", fontsize=13)
+    axes[1, 1].set_ylabel("Score", fontsize=13)
+    axes[0, 0].legend(loc="upper right", fontsize=10, frameon=False)
+    fig.tight_layout(pad=1.0)
     fig.savefig(output_path, dpi=600, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
 def main() -> None:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "generated/learning_curves")
+    output = parser.parse_args().output_dir
+    output.mkdir(parents=True, exist_ok=True)
     histories = pd.concat(
         [load_inner_histories(label, path) for label, path in VARIANTS.items()],
         ignore_index=True,
     )
     summary = aggregate(histories)
-
-    histories.to_csv(OUTPUT_DIR / "ablation_inner_fold_histories.csv", index=False)
-    summary.to_csv(OUTPUT_DIR / "ablation_inner_fold_learning_curve_summary.csv", index=False)
-
-    inventory = (
-        histories.groupby("variant")
-        .agg(
-            inner_runs=("inner_fold", "size"),
-            unique_inner_runs=("outer_fold", lambda x: len(x)),
-            min_epochs=("epoch", "min"),
-            max_epochs=("epoch", "max"),
-        )
-        .reset_index()
-    )
-    inventory["unique_inner_runs"] = 25
-    inventory["history_rows"] = histories.groupby("variant").size().values
-    inventory.to_csv(OUTPUT_DIR / "learning_curve_inventory.csv", index=False)
-
-    draw_all_validation_curves(
-        histories, OUTPUT_DIR / "FigS4_all_ablation_validation_macro_f1.png"
-    )
-    draw_selected_vs_standard(
-        summary, OUTPUT_DIR / "FigS5_selected_vs_standard_learning_curves.png"
-    )
-
-    print(f"Saved learning-curve artifacts to: {OUTPUT_DIR}")
-    print(histories.groupby("variant")[["outer_fold", "inner_fold"]].apply(lambda x: len(x.drop_duplicates())))
+    histories.to_csv(output / "inner_fold_histories.csv", index=False)
+    summary.to_csv(output / "learning_curve_summary.csv", index=False)
+    draw_all_validation_curves(histories, output / "ablation_validation_macro_f1.png")
+    draw_selected_vs_standard(summary, output / "reference_vs_standard_convolution.png")
+    print(f"Saved curves to {output}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+{
+  "checkpoint_path": "nested_cv_ablation_results/split_ablation/with_residual_without_crop_without_augmentation/models/outer_fold_3/final_refit/final_model.pt",
+  "development_images": 2359,
+  "history_path": "nested_cv_ablation_results/split_ablation/with_residual_without_crop_without_augmentation/models/outer_fold_3/final_refit/history.csv",
+  "locked_test_images": 572,
+  "model_seed": 500045,
+  "outer_fold": 3,
+  "refit_epochs": 23,
+  "split_assignment_sha256": "554d062a5bd78bc4c2e014e2d53f44d4f5aeb243d2a52a61302bdb90a75d8ea3",
+  "training_config": {
+    "batch_size": 32,
+    "epochs": 50,
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "monitor": "macro_f1",
+    "name": "res_no_crop_no_augmentation",
+    "optimizer": "Adam",
+    "reproducibility_revision": "cublas_workspace_4096_8_v1",
+    "use_augmentation": false,
+    "use_crop": false,
+    "weight_decay": 0.0001
+  },
+  "training_config_sha256": "baf50cd3985f4115de7972806eb958c76de729e3c30ac55b053b259fc3043756",
+  "training_seconds": 203.68444579991046
+}

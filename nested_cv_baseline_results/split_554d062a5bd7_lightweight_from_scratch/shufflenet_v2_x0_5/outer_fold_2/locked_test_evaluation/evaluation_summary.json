@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.1731039684576293,
+    "peak_gpu_memory_mb": 149.1220703125,
+    "throughput_images_per_second": 5776.875070572229,
+    "timed_batches": 20,
+    "timed_samples": 630
+  },
+  "model_complexity": {
+    "flops": 38132128.0,
+    "gflops": 0.038132128,
+    "profiled_parameters": 344435,
+    "total_parameters": 344435,
+    "trainable_parameters": 344435
+  },
+  "model_label": "ShuffleNetV2 x0.5",
+  "model_name": "shufflenet_v2_x0_5",
+  "outer_fold": 2,
+  "patient_level": {
+    "accuracy": 0.9574468085106383,
+    "balanced_accuracy": 0.9629629629629629,
+    "cohen_kappa": 0.936141304347826,
+    "expected_calibration_error_10_bins": 0.08161806764006663,
+    "macro_f1": 0.9581699346405229,
+    "macro_precision": 0.9583333333333334,
+    "macro_recall": 0.9629629629629629,
+    "macro_roc_auc_ovr": 0.9946426498150637,
+    "matthews_correlation_coefficient": 0.9386955827770832,
+    "multiclass_brier_score": 0.0879866607569152,
+    "negative_log_likelihood": 0.18502322476394958,
+    "samples": 47,
+    "weighted_f1": 0.9576136837713809,
+    "weighted_precision": 0.9627659574468085,
+    "weighted_recall": 0.9574468085106383,
+    "weighted_roc_auc_ovr": 0.9943973854465418
+  },
+  "slice_level": {
+    "accuracy": 0.9126984126984127,
+    "balanced_accuracy": 0.9141604010025063,
+    "cohen_kappa": 0.8618090452261307,
+    "expected_calibration_error_10_bins": 0.031928948415416214,
+    "macro_f1": 0.8974087521657538,
+    "macro_precision": 0.8873676125798368,
+    "macro_recall": 0.9141604010025063,
+    "macro_roc_auc_ovr": 0.98349595606971,
+    "matthews_correlation_coefficient": 0.8635131420251417,
+    "multiclass_brier_score": 0.13266735462987025,
+    "negative_log_likelihood": 0.27270624987517267,
+    "samples": 630,
+    "weighted_f1": 0.9149350897943419,
+    "weighted_precision": 0.9211684741808439,
+    "weighted_recall": 0.9126984126984127,
+    "weighted_roc_auc_ovr": 0.9850329105832686
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.36999967882041945,
+    "peak_gpu_memory_mb": 358.66552734375,
+    "throughput_images_per_second": 2702.705048793713,
+    "timed_batches": 20,
+    "timed_samples": 623
+  },
+  "model_complexity": {
+    "flops": 417744672.0,
+    "gflops": 0.417744672,
+    "profiled_parameters": 3904467,
+    "total_parameters": 3904467,
+    "trainable_parameters": 3904467
+  },
+  "model_label": "RegNet-Y-400MF",
+  "model_name": "regnet_y_400mf",
+  "outer_fold": 0,
+  "patient_level": {
+    "accuracy": 0.9574468085106383,
+    "balanced_accuracy": 0.9629629629629629,
+    "cohen_kappa": 0.9355723098012337,
+    "expected_calibration_error_10_bins": 0.06265238987048807,
+    "macro_f1": 0.9575350140056021,
+    "macro_precision": 0.9558404558404558,
+    "macro_recall": 0.9629629629629629,
+    "macro_roc_auc_ovr": 0.9974156712493426,
+    "matthews_correlation_coefficient": 0.937503537862678,
+    "multiclass_brier_score": 0.1036855955561557,
+    "negative_log_likelihood": 0.22939655711330503,
+    "samples": 47,
+    "weighted_f1": 0.9569247273377436,
+    "weighted_precision": 0.9602655028186944,
+    "weighted_recall": 0.9574468085106383,
+    "weighted_roc_auc_ovr": 0.9971142088530204
+  },
+  "slice_level": {
+    "accuracy": 0.9480916030534351,
+    "balanced_accuracy": 0.9466551773660777,
+    "cohen_kappa": 0.9207546632695907,
+    "expected_calibration_error_10_bins": 0.04525786610161156,
+    "macro_f1": 0.9423344840611027,
+    "macro_precision": 0.9453896808198087,
+    "macro_recall": 0.9466551773660777,
+    "macro_roc_auc_ovr": 0.9814312019698788,
+    "matthews_correlation_coefficient": 0.923607543594153,
+    "multiclass_brier_score": 0.10106267926410335,
+    "negative_log_likelihood": 0.46192262120020816,
+    "samples": 655,
+    "weighted_f1": 0.9474455955745428,
+    "weighted_precision": 0.9533394838307127,
+    "weighted_recall": 0.9480916030534351,
+    "weighted_roc_auc_ovr": 0.9828341908266911
+  }
+}

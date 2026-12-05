@@ -1,0 +1,6 @@
+model_name,outer_fold,inner_fold,best_epoch,best_validation_macro_f1
+shufflenet_v2_x0_5,0,0,47,0.9052504091653027
+shufflenet_v2_x0_5,0,1,46,0.9559771241436948
+shufflenet_v2_x0_5,0,2,40,0.892473555078597
+shufflenet_v2_x0_5,0,3,33,0.8980240164673329
+shufflenet_v2_x0_5,0,4,43,0.9276600829852851

@@ -1,0 +1,57 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.36643274363136313,
+    "peak_gpu_memory_mb": 324.6396484375,
+    "throughput_images_per_second": 2729.013761406691,
+    "timed_batches": 20,
+    "timed_samples": 623
+  },
+  "model_complexity": {
+    "flops": 299073184.0,
+    "gflops": 0.299073184,
+    "profiled_parameters": 287881,
+    "total_parameters": 287881,
+    "trainable_parameters": 287881
+  },
+  "model_label": "DSSE-Net No Residual (no vertical flip)",
+  "model_name": "DSSE_NET_No_Residual",
+  "outer_fold": 0,
+  "patient_level": {
+    "accuracy": 0.9574468085106383,
+    "balanced_accuracy": 0.9629629629629629,
+    "cohen_kappa": 0.9357923497267759,
+    "expected_calibration_error_10_bins": 0.09875911009824159,
+    "macro_f1": 0.9547511312217195,
+    "macro_precision": 0.9523809523809524,
+    "macro_recall": 0.9629629629629629,
+    "macro_roc_auc_ovr": 0.9993614303959131,
+    "matthews_correlation_coefficient": 0.9383702514887611,
+    "multiclass_brier_score": 0.07286495750885577,
+    "negative_log_likelihood": 0.1615881873607699,
+    "samples": 47,
+    "weighted_f1": 0.9578319052661981,
+    "weighted_precision": 0.9635258358662614,
+    "weighted_recall": 0.9574468085106383,
+    "weighted_roc_auc_ovr": 0.9992663242846661
+  },
+  "selection_status": "posthoc_exploratory",
+  "slice_level": {
+    "accuracy": 0.932824427480916,
+    "balanced_accuracy": 0.9296047153721233,
+    "cohen_kappa": 0.8971529715725389,
+    "expected_calibration_error_10_bins": 0.016975261731791258,
+    "macro_f1": 0.9279313078501888,
+    "macro_precision": 0.9308483556384396,
+    "macro_recall": 0.9296047153721233,
+    "macro_roc_auc_ovr": 0.9903329226751456,
+    "matthews_correlation_coefficient": 0.8990550403725344,
+    "multiclass_brier_score": 0.10256854250478684,
+    "negative_log_likelihood": 0.18363367505806374,
+    "samples": 655,
+    "weighted_f1": 0.9319465216737407,
+    "weighted_precision": 0.9353490984165738,
+    "weighted_recall": 0.932824427480916,
+    "weighted_roc_auc_ovr": 0.9911834851681287
+  }
+}

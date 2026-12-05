@@ -1,10 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
-title: "DSSE-Net: A Compact Depthwise Squeeze-and-Excitation Network for Patient-Level Brain Tumor Classification"
+title: "DSSE-Net with residual connections for patient-level brain tumor classification"
 type: software
-version: 1.0.0
-date-released: 2026-09-11
-doi: "10.5281/zenodo.22713083"
+version: 1.1.0
 license: MIT
 
 authors:
@@ -21,13 +19,10 @@ repository-code: "https://github.com/Alzubair98/DSSE-Net-Brain-MRI-Classificatio
 url: "https://github.com/Alzubair98/DSSE-Net-Brain-MRI-Classification"
 
 abstract: >-
-  PyTorch implementation of DSSE-Net, a compact residual-free depthwise
-  squeeze-and-excitation network for patient-level brain tumor classification
-  from contrast-enhanced MRI. The repository includes preprocessing, manual
-  quality-control manifests, nested stratified patient-level 5x5
-  cross-validation, ablation experiments, baseline comparisons, statistical
-  analysis, and Grad-CAM visualization. The accompanying Zenodo record also
-  provides the five final outer-fold checkpoints of the selected model.
+  PyTorch implementation of DSSE-Net with residual connections. Includes
+  preprocessing, patient-disjoint nested cross-validation,
+  archived out-of-fold predictions, component and baseline comparisons, and
+  reproducibility records for the fixed residual architecture.
 
 keywords:
   - brain tumor classification

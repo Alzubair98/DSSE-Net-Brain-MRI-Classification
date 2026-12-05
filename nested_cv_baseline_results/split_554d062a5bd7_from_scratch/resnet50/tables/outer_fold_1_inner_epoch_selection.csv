@@ -1,0 +1,6 @@
+model_name,outer_fold,inner_fold,best_epoch,best_validation_macro_f1
+resnet50,1,0,38,0.8619810521129524
+resnet50,1,1,42,0.9390607967873285
+resnet50,1,2,36,0.9113770011173447
+resnet50,1,3,39,0.8336424971040355
+resnet50,1,4,42,0.9297553539356818

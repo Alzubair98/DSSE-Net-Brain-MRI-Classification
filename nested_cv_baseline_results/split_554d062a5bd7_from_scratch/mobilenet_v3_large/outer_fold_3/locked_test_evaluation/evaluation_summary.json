@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.18849559708530633,
+    "peak_gpu_memory_mb": 355.74267578125,
+    "throughput_images_per_second": 5305.163703889783,
+    "timed_batches": 20,
+    "timed_samples": 636
+  },
+  "model_complexity": {
+    "flops": 229949624.0,
+    "gflops": 0.229949624,
+    "profiled_parameters": 4205587,
+    "total_parameters": 4205587,
+    "trainable_parameters": 4205587
+  },
+  "model_label": "MobileNetV3-Large",
+  "model_name": "mobilenet_v3_large",
+  "outer_fold": 3,
+  "patient_level": {
+    "accuracy": 0.7872340425531915,
+    "balanced_accuracy": 0.7735449735449736,
+    "cohen_kappa": 0.6740638002773924,
+    "expected_calibration_error_10_bins": 0.08318521022709213,
+    "macro_f1": 0.7817460317460317,
+    "macro_precision": 0.8181623931623933,
+    "macro_recall": 0.7735449735449736,
+    "macro_roc_auc_ovr": 0.9651504785125474,
+    "matthews_correlation_coefficient": 0.6878417637837877,
+    "multiclass_brier_score": 0.29458377302414995,
+    "negative_log_likelihood": 0.513963161439645,
+    "samples": 47,
+    "weighted_f1": 0.7841945288753799,
+    "weighted_precision": 0.8094108019639935,
+    "weighted_recall": 0.7872340425531915,
+    "weighted_roc_auc_ovr": 0.9638067209142044
+  },
+  "slice_level": {
+    "accuracy": 0.7692307692307693,
+    "balanced_accuracy": 0.7305148555148554,
+    "cohen_kappa": 0.6206667872430216,
+    "expected_calibration_error_10_bins": 0.15225169902866845,
+    "macro_f1": 0.7574160726958046,
+    "macro_precision": 0.8483451068881611,
+    "macro_recall": 0.7305148555148554,
+    "macro_roc_auc_ovr": 0.9719153225188969,
+    "matthews_correlation_coefficient": 0.6531935344150696,
+    "multiclass_brier_score": 0.3550719014269713,
+    "negative_log_likelihood": 0.7080916310886683,
+    "samples": 572,
+    "weighted_f1": 0.7612559058682127,
+    "weighted_precision": 0.8128774861609187,
+    "weighted_recall": 0.7692307692307693,
+    "weighted_roc_auc_ovr": 0.9696247810508889
+  }
+}

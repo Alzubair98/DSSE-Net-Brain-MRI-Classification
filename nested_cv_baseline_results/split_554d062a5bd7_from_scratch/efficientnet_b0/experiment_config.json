@@ -1,0 +1,55 @@
+{
+  "baseline_run_sha256": "ceb18f6a5ebe452703dfb94b56ab84a1f5d89e238e5bd0a244ccb9016058f950",
+  "class_to_index": {
+    "glioma": 1,
+    "meningioma": 0,
+    "pituitary": 2
+  },
+  "crop_config_sha256": "a240fed604b98ac9d65e72c916307a01207740c22cea1ecd7f54acdc59691f29",
+  "dataset_images": 2931,
+  "dataset_patients": 233,
+  "device": "cuda",
+  "frozen_dsse_net_root": "nested_cv_results/split_554d062a5bd7",
+  "inner_folds": 5,
+  "model_name": "efficientnet_b0",
+  "model_spec": {
+    "label": "EfficientNet-B0",
+    "pretrained": false,
+    "weights": null
+  },
+  "outer_folds": 5,
+  "preprocessing_config": {
+    "channel_conversion": "single grayscale channel",
+    "horizontal_flip_probability": 0.5,
+    "input_size": [
+      1,
+      224,
+      224
+    ],
+    "normalization_mean": null,
+    "normalization_std": null,
+    "outer_test_random_augmentation": false,
+    "source_images": "same cropped grayscale MRI images as DSSE-Net",
+    "training_rotation_degrees": [
+      -20,
+      20
+    ],
+    "validation_random_augmentation": false,
+    "vertical_flip_probability": 0.5
+  },
+  "protocol": "torchvision_baseline_nested_stratified_patient_level_5x5_cross_validation",
+  "resume_completed_runs": true,
+  "split_assignment_sha256": "554d062a5bd78bc4c2e014e2d53f44d4f5aeb243d2a52a61302bdb90a75d8ea3",
+  "training_config": {
+    "batch_size": 32,
+    "epochs": 50,
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "monitor": "macro_f1",
+    "name": "from_scratch_res_matched",
+    "optimizer": "Adam",
+    "pretrained_initialization": "none",
+    "reproducibility_revision": "cublas_workspace_4096_8_v1",
+    "weight_decay": 0.0001
+  }
+}

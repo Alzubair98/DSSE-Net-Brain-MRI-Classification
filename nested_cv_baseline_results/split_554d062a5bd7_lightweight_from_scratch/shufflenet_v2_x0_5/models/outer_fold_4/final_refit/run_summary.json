@@ -1,0 +1,27 @@
+{
+  "baseline_run_sha256": "2f15d9efc9508ab2e6df67cad0cd9dbc1f2de136bfa34385dca498c43400dafe",
+  "checkpoint_path": "nested_cv_baseline_results/split_554d062a5bd7_lightweight_from_scratch/shufflenet_v2_x0_5/models/outer_fold_4/final_refit/final_model.pt",
+  "crop_config_sha256": "a240fed604b98ac9d65e72c916307a01207740c22cea1ecd7f54acdc59691f29",
+  "development_images": 2336,
+  "history_path": "nested_cv_baseline_results/split_554d062a5bd7_lightweight_from_scratch/shufflenet_v2_x0_5/models/outer_fold_4/final_refit/history.csv",
+  "locked_test_images": 595,
+  "model_label": "ShuffleNetV2 x0.5",
+  "model_name": "shufflenet_v2_x0_5",
+  "model_seed": 500046,
+  "outer_fold": 4,
+  "refit_epochs": 45,
+  "split_assignment_sha256": "554d062a5bd78bc4c2e014e2d53f44d4f5aeb243d2a52a61302bdb90a75d8ea3",
+  "training_config": {
+    "batch_size": 32,
+    "epochs": 50,
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "monitor": "macro_f1",
+    "name": "lightweight_from_scratch_res_matched",
+    "optimizer": "Adam",
+    "pretrained_initialization": "none",
+    "reproducibility_revision": "cublas_workspace_4096_8_v1",
+    "weight_decay": 0.0001
+  },
+  "training_seconds": 320.13125089998357
+}

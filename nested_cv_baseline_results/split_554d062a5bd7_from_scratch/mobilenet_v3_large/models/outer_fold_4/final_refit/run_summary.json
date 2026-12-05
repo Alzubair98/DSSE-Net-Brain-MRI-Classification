@@ -1,0 +1,27 @@
+{
+  "baseline_run_sha256": "822fc7e09fa52391be2ad1bd3e35b0ce44a66f12a7b20a17dc84a06a96e90fbf",
+  "checkpoint_path": "nested_cv_baseline_results/split_554d062a5bd7_from_scratch/mobilenet_v3_large/models/outer_fold_4/final_refit/final_model.pt",
+  "crop_config_sha256": "a240fed604b98ac9d65e72c916307a01207740c22cea1ecd7f54acdc59691f29",
+  "development_images": 2336,
+  "history_path": "nested_cv_baseline_results/split_554d062a5bd7_from_scratch/mobilenet_v3_large/models/outer_fold_4/final_refit/history.csv",
+  "locked_test_images": 595,
+  "model_label": "MobileNetV3-Large",
+  "model_name": "mobilenet_v3_large",
+  "model_seed": 500046,
+  "outer_fold": 4,
+  "refit_epochs": 40,
+  "split_assignment_sha256": "554d062a5bd78bc4c2e014e2d53f44d4f5aeb243d2a52a61302bdb90a75d8ea3",
+  "training_config": {
+    "batch_size": 32,
+    "epochs": 50,
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "monitor": "macro_f1",
+    "name": "from_scratch_res_matched",
+    "optimizer": "Adam",
+    "pretrained_initialization": "none",
+    "reproducibility_revision": "cublas_workspace_4096_8_v1",
+    "weight_decay": 0.0001
+  },
+  "training_seconds": 313.91304319998017
+}

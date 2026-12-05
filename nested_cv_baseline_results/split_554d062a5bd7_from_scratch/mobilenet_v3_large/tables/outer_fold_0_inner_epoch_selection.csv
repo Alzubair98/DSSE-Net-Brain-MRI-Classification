@@ -1,0 +1,6 @@
+model_name,outer_fold,inner_fold,best_epoch,best_validation_macro_f1
+mobilenet_v3_large,0,0,50,0.9084727699710279
+mobilenet_v3_large,0,1,30,0.9531501858921576
+mobilenet_v3_large,0,2,33,0.8685114011763758
+mobilenet_v3_large,0,3,43,0.8794579425973287
+mobilenet_v3_large,0,4,50,0.9269299787355015

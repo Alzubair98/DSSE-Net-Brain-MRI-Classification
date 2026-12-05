@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.188336031980783,
+    "peak_gpu_memory_mb": 355.0673828125,
+    "throughput_images_per_second": 5309.65843063974,
+    "timed_batches": 20,
+    "timed_samples": 630
+  },
+  "model_complexity": {
+    "flops": 229949624.0,
+    "gflops": 0.229949624,
+    "profiled_parameters": 4205587,
+    "total_parameters": 4205587,
+    "trainable_parameters": 4205587
+  },
+  "model_label": "MobileNetV3-Large",
+  "model_name": "mobilenet_v3_large",
+  "outer_fold": 2,
+  "patient_level": {
+    "accuracy": 0.8297872340425532,
+    "balanced_accuracy": 0.8359788359788359,
+    "cohen_kappa": 0.7452574525745257,
+    "expected_calibration_error_10_bins": 0.10708880183797971,
+    "macro_f1": 0.8360611205432938,
+    "macro_precision": 0.8840579710144928,
+    "macro_recall": 0.8359788359788359,
+    "macro_roc_auc_ovr": 0.9875607470435056,
+    "matthews_correlation_coefficient": 0.7711071794422386,
+    "multiclass_brier_score": 0.2384627446254903,
+    "negative_log_likelihood": 0.4194469173161191,
+    "samples": 47,
+    "weighted_f1": 0.8352953075894953,
+    "weighted_precision": 0.8889916743755781,
+    "weighted_recall": 0.8297872340425532,
+    "weighted_roc_auc_ovr": 0.9864242201916451
+  },
+  "slice_level": {
+    "accuracy": 0.8952380952380953,
+    "balanced_accuracy": 0.8874136399199056,
+    "cohen_kappa": 0.8323049001814882,
+    "expected_calibration_error_10_bins": 0.05694990096523137,
+    "macro_f1": 0.8903905274723464,
+    "macro_precision": 0.9045299212875114,
+    "macro_recall": 0.8874136399199056,
+    "macro_roc_auc_ovr": 0.9887531706314046,
+    "matthews_correlation_coefficient": 0.8395338981172727,
+    "multiclass_brier_score": 0.16469252780626814,
+    "negative_log_likelihood": 0.3198100294318393,
+    "samples": 630,
+    "weighted_f1": 0.8955398268208891,
+    "weighted_precision": 0.9077706745780749,
+    "weighted_recall": 0.8952380952380953,
+    "weighted_roc_auc_ovr": 0.989827281153593
+  }
+}

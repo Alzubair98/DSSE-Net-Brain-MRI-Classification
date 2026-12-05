@@ -1,0 +1,99 @@
+{
+  "final_refit": {
+    "checkpoint_path": "nested_cv_ablation_results/split_ablation/with_residual_without_crop_without_augmentation/models/outer_fold_4/final_refit/final_model.pt",
+    "development_images": 2336,
+    "history_path": "nested_cv_ablation_results/split_ablation/with_residual_without_crop_without_augmentation/models/outer_fold_4/final_refit/history.csv",
+    "locked_test_images": 595,
+    "model_seed": 500046,
+    "outer_fold": 4,
+    "refit_epochs": 21,
+    "split_assignment_sha256": "554d062a5bd78bc4c2e014e2d53f44d4f5aeb243d2a52a61302bdb90a75d8ea3",
+    "training_config": {
+      "batch_size": 32,
+      "epochs": 50,
+      "learning_rate": 0.001,
+      "loss": "cross_entropy",
+      "monitor": "macro_f1",
+      "name": "res_no_crop_no_augmentation",
+      "optimizer": "Adam",
+      "reproducibility_revision": "cublas_workspace_4096_8_v1",
+      "use_augmentation": false,
+      "use_crop": false,
+      "weight_decay": 0.0001
+    },
+    "training_config_sha256": "baf50cd3985f4115de7972806eb958c76de729e3c30ac55b053b259fc3043756",
+    "training_seconds": 184.68302190001123
+  },
+  "inner_learning_curve": "nested_cv_ablation_results/split_ablation/with_residual_without_crop_without_augmentation/figures/outer_fold_4_res_no_crop_no_augmentation_inner_learning_curves.png",
+  "inner_selection_table": "nested_cv_ablation_results/split_ablation/with_residual_without_crop_without_augmentation/tables/outer_fold_4_inner_selection.csv",
+  "locked_test_evaluation": {
+    "inference_efficiency": {
+      "device": "cuda",
+      "latency_ms_per_image": 0.39826762347082584,
+      "peak_gpu_memory_mb": 322.4013671875,
+      "throughput_images_per_second": 2510.874449911826,
+      "timed_batches": 20,
+      "timed_samples": 627
+    },
+    "model_complexity": {
+      "flops": 299073184.0,
+      "gflops": 0.299073184,
+      "profiled_parameters": 287881,
+      "total_parameters": 287881,
+      "trainable_parameters": 287881
+    },
+    "outer_fold": 4,
+    "patient_level": {
+      "accuracy": 0.8913043478260869,
+      "balanced_accuracy": 0.8923632610939113,
+      "cohen_kappa": 0.8305084745762712,
+      "expected_calibration_error_10_bins": 0.06151230529361535,
+      "macro_f1": 0.9005054113413246,
+      "macro_precision": 0.9107843137254902,
+      "macro_recall": 0.8923632610939113,
+      "macro_roc_auc_ovr": 0.9816402342344479,
+      "matthews_correlation_coefficient": 0.831143545208393,
+      "multiclass_brier_score": 0.1602574622040741,
+      "negative_log_likelihood": 0.29388231608547083,
+      "samples": 46,
+      "weighted_f1": 0.892125799448454,
+      "weighted_precision": 0.8945652173913043,
+      "weighted_recall": 0.8913043478260869,
+      "weighted_roc_auc_ovr": 0.9792187239713476
+    },
+    "slice_level": {
+      "accuracy": 0.880672268907563,
+      "balanced_accuracy": 0.8838485828632842,
+      "cohen_kappa": 0.8141565668785606,
+      "expected_calibration_error_10_bins": 0.06743429192635364,
+      "macro_f1": 0.8835673128822852,
+      "macro_precision": 0.8905133203378818,
+      "macro_recall": 0.8838485828632842,
+      "macro_roc_auc_ovr": 0.9762196875538037,
+      "matthews_correlation_coefficient": 0.8165743550256697,
+      "multiclass_brier_score": 0.18293475979323592,
+      "negative_log_likelihood": 0.40991441093167236,
+      "samples": 595,
+      "weighted_f1": 0.882407724350419,
+      "weighted_precision": 0.8900021295067734,
+      "weighted_recall": 0.880672268907563,
+      "weighted_roc_auc_ovr": 0.9751372034954742
+    }
+  },
+  "outer_fold": 4,
+  "refit_epochs": 21,
+  "selected_candidate": "res_no_crop_no_augmentation",
+  "selected_training_config": {
+    "batch_size": 32,
+    "epochs": 50,
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "monitor": "macro_f1",
+    "name": "res_no_crop_no_augmentation",
+    "optimizer": "Adam",
+    "reproducibility_revision": "cublas_workspace_4096_8_v1",
+    "use_augmentation": false,
+    "use_crop": false,
+    "weight_decay": 0.0001
+  }
+}

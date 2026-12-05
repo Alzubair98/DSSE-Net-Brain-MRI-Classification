@@ -1,0 +1,6 @@
+model_name,outer_fold,inner_fold,best_epoch,best_validation_macro_f1
+densenet121,2,0,34,0.8604428975589803
+densenet121,2,1,37,0.9162652424870238
+densenet121,2,2,7,0.8862085990415288
+densenet121,2,3,30,0.921598284327558
+densenet121,2,4,46,0.8966684376758441

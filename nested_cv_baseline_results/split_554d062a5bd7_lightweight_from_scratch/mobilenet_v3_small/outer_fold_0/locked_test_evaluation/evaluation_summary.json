@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.22969502442924494,
+    "peak_gpu_memory_mb": 143.9833984375,
+    "throughput_images_per_second": 4353.598875225262,
+    "timed_batches": 20,
+    "timed_samples": 623
+  },
+  "model_complexity": {
+    "flops": 57844344.0,
+    "gflops": 0.057844344,
+    "profiled_parameters": 1520643,
+    "total_parameters": 1520643,
+    "trainable_parameters": 1520643
+  },
+  "model_label": "MobileNetV3-Small",
+  "model_name": "mobilenet_v3_small",
+  "outer_fold": 0,
+  "patient_level": {
+    "accuracy": 0.7659574468085106,
+    "balanced_accuracy": 0.7870370370370371,
+    "cohen_kappa": 0.6487771739130435,
+    "expected_calibration_error_10_bins": 0.07184861585904631,
+    "macro_f1": 0.757020757020757,
+    "macro_precision": 0.8219047619047619,
+    "macro_recall": 0.7870370370370371,
+    "macro_roc_auc_ovr": 0.9831267372849523,
+    "matthews_correlation_coefficient": 0.6887729309732783,
+    "multiclass_brier_score": 0.34911763494710635,
+    "negative_log_likelihood": 0.6757194169541081,
+    "samples": 47,
+    "weighted_f1": 0.7445249785675317,
+    "weighted_precision": 0.8295440729483283,
+    "weighted_recall": 0.7659574468085106,
+    "weighted_roc_auc_ovr": 0.9849107361213012
+  },
+  "slice_level": {
+    "accuracy": 0.7480916030534351,
+    "balanced_accuracy": 0.7259628790215739,
+    "cohen_kappa": 0.6032197665026802,
+    "expected_calibration_error_10_bins": 0.18205240899561637,
+    "macro_f1": 0.7187672012323305,
+    "macro_precision": 0.8207871793384754,
+    "macro_recall": 0.7259628790215739,
+    "macro_roc_auc_ovr": 0.9577416549101043,
+    "matthews_correlation_coefficient": 0.6444065273650235,
+    "multiclass_brier_score": 0.41604164609760114,
+    "negative_log_likelihood": 1.169953325412135,
+    "samples": 655,
+    "weighted_f1": 0.723438927528,
+    "weighted_precision": 0.8100275230616873,
+    "weighted_recall": 0.7480916030534351,
+    "weighted_roc_auc_ovr": 0.9608940367535965
+  }
+}

@@ -1,0 +1,6 @@
+model_name,outer_fold,inner_fold,best_epoch,best_validation_macro_f1
+efficientnet_b0,0,0,30,0.9186362471161241
+efficientnet_b0,0,1,35,0.9613572459286747
+efficientnet_b0,0,2,48,0.9048092868988391
+efficientnet_b0,0,3,39,0.9201946268284233
+efficientnet_b0,0,4,31,0.9599668114660619

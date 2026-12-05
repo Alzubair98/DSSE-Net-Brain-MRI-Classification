@@ -1,0 +1,6 @@
+model_name,outer_fold,inner_fold,best_epoch,best_validation_macro_f1
+regnet_y_400mf,2,0,33,0.8952293722273877
+regnet_y_400mf,2,1,36,0.9596575943810359
+regnet_y_400mf,2,2,36,0.9488035436781601
+regnet_y_400mf,2,3,42,0.9344382152178147
+regnet_y_400mf,2,4,35,0.949567286232465

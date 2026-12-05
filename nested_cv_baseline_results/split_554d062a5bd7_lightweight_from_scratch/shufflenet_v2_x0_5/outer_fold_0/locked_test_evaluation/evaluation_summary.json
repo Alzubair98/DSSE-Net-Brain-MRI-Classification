@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.16021235946141316,
+    "peak_gpu_memory_mb": 149.1220703125,
+    "throughput_images_per_second": 6241.715703842738,
+    "timed_batches": 20,
+    "timed_samples": 623
+  },
+  "model_complexity": {
+    "flops": 38132128.0,
+    "gflops": 0.038132128,
+    "profiled_parameters": 344435,
+    "total_parameters": 344435,
+    "trainable_parameters": 344435
+  },
+  "model_label": "ShuffleNetV2 x0.5",
+  "model_name": "shufflenet_v2_x0_5",
+  "outer_fold": 0,
+  "patient_level": {
+    "accuracy": 0.9787234042553191,
+    "balanced_accuracy": 0.9814814814814815,
+    "cohen_kappa": 0.967764060356653,
+    "expected_calibration_error_10_bins": 0.08111010957213034,
+    "macro_f1": 0.9771428571428572,
+    "macro_precision": 0.9743589743589745,
+    "macro_recall": 0.9814814814814815,
+    "macro_roc_auc_ovr": 0.9993614303959131,
+    "matthews_correlation_coefficient": 0.9684339797415583,
+    "multiclass_brier_score": 0.07276171219923883,
+    "negative_log_likelihood": 0.14830845885421015,
+    "samples": 47,
+    "weighted_f1": 0.9788449848024314,
+    "weighted_precision": 0.9803600654664485,
+    "weighted_recall": 0.9787234042553191,
+    "weighted_roc_auc_ovr": 0.9992663242846661
+  },
+  "slice_level": {
+    "accuracy": 0.9190839694656489,
+    "balanced_accuracy": 0.9146763407937305,
+    "cohen_kappa": 0.875585962699084,
+    "expected_calibration_error_10_bins": 0.039007727408386525,
+    "macro_f1": 0.9146775272202644,
+    "macro_precision": 0.9258722702642359,
+    "macro_recall": 0.9146763407937305,
+    "macro_roc_auc_ovr": 0.9896114689495409,
+    "matthews_correlation_coefficient": 0.8806032961229474,
+    "multiclass_brier_score": 0.1337920675105011,
+    "negative_log_likelihood": 0.27902830841010356,
+    "samples": 655,
+    "weighted_f1": 0.9166936557205503,
+    "weighted_precision": 0.9254006815813415,
+    "weighted_recall": 0.9190839694656489,
+    "weighted_roc_auc_ovr": 0.9902893728959529
+  }
+}

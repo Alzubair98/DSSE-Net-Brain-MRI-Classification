@@ -1,0 +1,56 @@
+{
+  "inference_efficiency": {
+    "device": "cuda",
+    "latency_ms_per_image": 0.19101621201904684,
+    "peak_gpu_memory_mb": 355.0673828125,
+    "throughput_images_per_second": 5235.157735722907,
+    "timed_batches": 20,
+    "timed_samples": 623
+  },
+  "model_complexity": {
+    "flops": 229949624.0,
+    "gflops": 0.229949624,
+    "profiled_parameters": 4205587,
+    "total_parameters": 4205587,
+    "trainable_parameters": 4205587
+  },
+  "model_label": "MobileNetV3-Large",
+  "model_name": "mobilenet_v3_large",
+  "outer_fold": 0,
+  "patient_level": {
+    "accuracy": 0.9574468085106383,
+    "balanced_accuracy": 0.9629629629629629,
+    "cohen_kappa": 0.9357923497267759,
+    "expected_calibration_error_10_bins": 0.10155060770394275,
+    "macro_f1": 0.9547511312217195,
+    "macro_precision": 0.9523809523809524,
+    "macro_recall": 0.9629629629629629,
+    "macro_roc_auc_ovr": 0.9980842911877396,
+    "matthews_correlation_coefficient": 0.9383702514887611,
+    "multiclass_brier_score": 0.14126842240698712,
+    "negative_log_likelihood": 0.27619976886677,
+    "samples": 47,
+    "weighted_f1": 0.9578319052661981,
+    "weighted_precision": 0.9635258358662614,
+    "weighted_recall": 0.9574468085106383,
+    "weighted_roc_auc_ovr": 0.9977989728539984
+  },
+  "slice_level": {
+    "accuracy": 0.8748091603053435,
+    "balanced_accuracy": 0.8748450771491237,
+    "cohen_kappa": 0.8092725297046228,
+    "expected_calibration_error_10_bins": 0.054796718356999743,
+    "macro_f1": 0.864662420746571,
+    "macro_precision": 0.8843207621635018,
+    "macro_recall": 0.8748450771491237,
+    "macro_roc_auc_ovr": 0.9888680498951263,
+    "matthews_correlation_coefficient": 0.8198637121105183,
+    "multiclass_brier_score": 0.1829127177531269,
+    "negative_log_likelihood": 0.3587527188103559,
+    "samples": 655,
+    "weighted_f1": 0.8711567784057488,
+    "weighted_precision": 0.8944552700537657,
+    "weighted_recall": 0.8748091603053435,
+    "weighted_roc_auc_ovr": 0.9888538777606231
+  }
+}

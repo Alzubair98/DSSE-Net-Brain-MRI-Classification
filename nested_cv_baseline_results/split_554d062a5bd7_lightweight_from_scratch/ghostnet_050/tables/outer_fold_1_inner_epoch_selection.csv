@@ -1,0 +1,6 @@
+model_name,outer_fold,inner_fold,best_epoch,best_validation_macro_f1
+ghostnet_050,1,0,27,0.841635490006635
+ghostnet_050,1,1,45,0.9693171036143561
+ghostnet_050,1,2,23,0.9297491039426523
+ghostnet_050,1,3,44,0.8423638602973519
+ghostnet_050,1,4,46,0.9411603240871534

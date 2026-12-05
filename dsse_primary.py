@@ -1,7 +1,8 @@
-"""Compact reporting and explainability helpers for the selected DSSE-Net model.
+"""Historical reporting and explainability helpers for the residual-free release.
 
-The primary model is the completed ``without_residual`` ablation variant.  This
-module intentionally reads frozen artifacts and never starts model training.
+These helpers retain the completed ``without_residual`` ablation as their
+reference. For the residual release, use ``summarize_results.py`` and
+``gradcam_oof.py``.
 """
 
 from __future__ import annotations
@@ -588,9 +589,9 @@ def build_primary_gradcam_gallery(
     figure, axes = plt.subplots(
         len(selected),
         3,
-        figsize=(10.5, 10),
-        constrained_layout=True,
+        figsize=(9, 9),
     )
+    panel_labels = "abcdefghi"
 
     for row_index, row in selected.iterrows():
         outer_fold = int(row["outer_fold"])
@@ -645,17 +646,38 @@ def build_primary_gradcam_gallery(
             image_weight=0.65,
         )
 
-        axes[row_index, 0].imshow(grayscale, cmap="gray")
-        axes[row_index, 1].imshow(activation, cmap="jet", vmin=0, vmax=1)
-        axes[row_index, 2].imshow(overlay)
+        # The Cheng/Figshare arrays are stored 90 degrees from the standard
+        # display orientation. Rotate only the rendered panels, after model
+        # inference and Grad-CAM extraction, so the numerical analysis and
+        # image-to-activation alignment remain unchanged.
+        display_grayscale = np.rot90(grayscale, k=-1)
+        display_activation = np.rot90(activation, k=-1)
+        display_overlay = np.rot90(overlay, k=-1)
+
+        axes[row_index, 0].imshow(display_grayscale, cmap="gray")
+        axes[row_index, 1].imshow(display_activation, cmap="jet", vmin=0, vmax=1)
+        axes[row_index, 2].imshow(display_overlay)
         for column in range(3):
-            axes[row_index, column].axis("off")
-        axes[row_index, 0].set_ylabel(class_name.title(), fontsize=11)
-        axes[row_index, 2].set_title(
-            f"Predicted: {CLASS_NAMES[predicted_index]} | p={confidence:.3f}\n"
-            f"Outer fold {outer_fold + 1}",
-            fontsize=9,
-        )
+            axis = axes[row_index, column]
+            axis.axis("off")
+            panel_index = row_index * 3 + column
+            axis.text(
+                0.035,
+                0.965,
+                f"({panel_labels[panel_index]})",
+                transform=axis.transAxes,
+                ha="left",
+                va="top",
+                fontsize=28,
+                fontweight="bold",
+                color="black",
+                bbox={
+                    "facecolor": "white",
+                    "edgecolor": "none",
+                    "alpha": 0.88,
+                    "pad": 2.0,
+                },
+            )
         gallery_rows.append(
             {
                 "class_name": class_name,
@@ -670,14 +692,15 @@ def build_primary_gradcam_gallery(
             }
         )
 
-    axes[0, 0].set_title("Cropped MRI")
-    axes[0, 1].set_title("Grad-CAM activation")
-    figure.suptitle(
-        "DSSE-Net without residual connections: representative OOF Grad-CAM",
-        fontsize=14,
-        fontweight="bold",
+    figure.subplots_adjust(
+        left=0.002,
+        right=0.998,
+        bottom=0.002,
+        top=0.998,
+        wspace=0.02,
+        hspace=0.02,
     )
-    figure.savefig(output_path, dpi=220, bbox_inches="tight")
+    figure.savefig(output_path, dpi=300, bbox_inches="tight", pad_inches=0.02)
     plt.close(figure)
 
     selection = pd.DataFrame(gallery_rows)
