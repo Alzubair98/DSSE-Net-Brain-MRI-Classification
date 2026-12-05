@@ -1,6 +1,6 @@
 # 🧠 DSSE-Net with residual connections
 
-**Zenodo:** [v1.0 residual-free checkpoint archive · DOI 10.5281/zenodo.22713083](https://doi.org/10.5281/zenodo.22713083)
+**Zenodo:** [v1.1.0 checkpoints for DSSE-Net with residual connections · DOI 10.5281/zenodo.24875748](https://doi.org/10.5281/zenodo.24875748)
 
 DSSE-Net is a compact PyTorch classifier for meningioma, glioma, and pituitary tumors on contrast-enhanced T1-weighted MRI slices. This repository evaluates the architecture with residual connections under stratified, patient-disjoint 5×5 nested cross-validation.
 
@@ -83,6 +83,6 @@ jupyter lab DSSE_Net_Nested_CV.ipynb
 
 ## 📦 Checkpoints and citation
 
-The separate release asset `DSSE-Net_with_residual_connections_outer_fold_checkpoints_v1.1.0.zip` contains the five original residual-model final refits. Extract it from the repository root. Checkpoint paths end in `models/outer_fold_<n>/final_refit/final_model.pt` under `nested_cv_results/split_554d062a5bd7/`. The earlier Zenodo v1.0 archive contains the **residual-free** checkpoints. [Earlier v1.0 checkpoint archive](https://doi.org/10.5281/zenodo.22713083)
+[Zenodo v1.1.0](https://doi.org/10.5281/zenodo.24875748) hosts `DSSE-Net_with_residual_connections_outer_fold_checkpoints_v1.1.0.zip`, which contains the five original residual-model final refits. Extract it from the repository root. Checkpoint paths end in `models/outer_fold_<n>/final_refit/final_model.pt` under `nested_cv_results/split_554d062a5bd7/`. The earlier Zenodo v1.0 archive contains the **residual-free** checkpoints. [Earlier v1.0 checkpoint archive](https://doi.org/10.5281/zenodo.22713083)
 
 Use [CITATION.cff](CITATION.cff) for the software citation. The source code is licensed under the [MIT License](LICENSE). The original MRI data are from Jun Cheng, *brain tumor dataset*, Figshare v8, DOI `10.6084/m9.figshare.1512427.v8`. Figshare-derived crop deltas and visualizations are adaptations of that data and carry the source’s [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/). [Dataset record](https://doi.org/10.6084/m9.figshare.1512427.v8)
