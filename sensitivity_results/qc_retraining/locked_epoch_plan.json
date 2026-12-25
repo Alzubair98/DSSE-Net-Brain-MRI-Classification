@@ -1,0 +1,10 @@
+{
+  "chosen_before_outer_evaluation": true,
+  "refit_epochs_by_outer_fold": [
+    42,
+    39,
+    45,
+    45,
+    38
+  ]
+}

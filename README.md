@@ -10,7 +10,7 @@ The network takes one grayscale 224 × 224 slice. It has three stages with width
 
 The model output order is 0 = meningioma, 1 = glioma, and 2 = pituitary tumor. The original Figshare labels for these classes are 1, 2, and 3, respectively.
 
-The original Figshare v8 collection contains 3,064 slices from 233 patients. The archived quality-control exclusions leave 2,931 slices from those same 233 patients. Every outer fold holds out patients. Within each development set, five inner folds choose the training duration from the earliest epoch with the highest validation macro F1 in each fold. The median of those five epochs sets the duration of a fresh refit. The test fold evaluates that refit. We average slice softmax probabilities within each held-out patient, then select the class with the highest mean probability.
+The original Figshare v8 collection contains 3,064 slices from 233 patients. The archived quality-control exclusions leave 2,931 slices from those same 233 patients. Every outer fold holds out patients. Within each development set, five inner folds choose the training duration from the earliest epoch with the highest slice-level validation macro F1 in each fold. The median of those five epochs sets the duration of a fresh refit. The test fold evaluates that refit. We average slice softmax probabilities within each held-out patient, then select the class with the highest mean probability.
 
 | Patient-level result | Value |
 |---|---:|
@@ -37,7 +37,13 @@ The eight from-scratch baselines use the same patient folds, cropped grayscale i
 | ResNet-50 | 77.25% | 95.71% |
 | DenseNet-121 | 76.82% | 95.28% |
 
-The exact paired McNemar comparisons against DSSE-Net use one Holm family for all eight from-scratch baselines and a separate family for the five ImageNet baselines. ShuffleNetV2 0.5× had the highest from-scratch accuracy and a Holm-adjusted `p = 1.0000` against DSSE-Net. [From-scratch results](nested_cv_baseline_results/split_554d062a5bd7_from_scratch) · [Lightweight results](nested_cv_baseline_results/split_554d062a5bd7_lightweight_from_scratch) · [ImageNet results](nested_cv_baseline_results/split_baseline)
+The exact paired McNemar comparisons against DSSE-Net use one Holm family for all eight from-scratch baselines and a separate family for the five ImageNet baselines. ShuffleNetV2 0.5× had the highest accuracy among these eight from-scratch baselines and a Holm-adjusted `p = 1.0000` against DSSE-Net. [From-scratch results](nested_cv_baseline_results/split_554d062a5bd7_from_scratch) · [Lightweight results](nested_cv_baseline_results/split_554d062a5bd7_lightweight_from_scratch) · [ImageNet results](nested_cv_baseline_results/split_baseline)
+
+## 🧭 Architecture selection and ablations
+
+The first documented nested run evaluated **one fixed residual architecture**. All five inner-selection tables list only `paper_default`. Inner validation selected the refit duration for each outer fold (44, 38, 39, 38 and 45 epochs). We evaluated each refit on its own held-out patients. [Original configuration](nested_cv_results/split_554d062a5bd7/experiment_config.json) · Selection tables by outer fold: [1](nested_cv_results/split_554d062a5bd7/tables/outer_fold_0_inner_selection.csv) · [2](nested_cv_results/split_554d062a5bd7/tables/outer_fold_1_inner_selection.csv) · [3](nested_cv_results/split_554d062a5bd7/tables/outer_fold_2_inner_selection.csv) · [4](nested_cv_results/split_554d062a5bd7/tables/outer_fold_3_inner_selection.csv) · [5](nested_cv_results/split_554d062a5bd7/tables/outer_fold_4_inner_selection.csv).
+
+Each ablation used the same patient partitions and selected its own refit duration within each outer fold. Later comparisons of pooled out-of-fold (OOF) predictions informed the choice of the residual-free variant in the previous manuscript (217/233, 93.13%). We returned to the original residual run (212/233, 90.99%) during revision because its evaluation preceded those comparisons. Both results were available at that point. The residual-free result is exploratory. All 233 patients contributed to these comparisons, so independent confirmation requires a separate cohort.
 
 | Ablation or preprocessing comparison | Patient accuracy |
 |---|---:|
@@ -51,6 +57,36 @@ The exact paired McNemar comparisons against DSSE-Net use one Holm family for al
 | Remove cropping and all random augmentation | 90.13% |
 
 The first five component contrasts form their own Holm family. The two later preprocessing runs are reported separately. The comparison that isolates cropping uses both runs with augmentation disabled. The ablations are exploratory. [Archived ablation runs](nested_cv_ablation_results/split_ablation)
+
+## 🔍 Sensitivity analyses
+
+All comparisons use residual DSSE-Net, the same 233 patients and the archived 5 × 5 patient assignments. The primary analysis selects the epoch by **slice-level validation macro F1** after manual quality control (QC). The alternative analyses assess how those choices affect the saved results.
+
+| Analysis | Correct patients | Patient macro F1 | Correct slices |
+|---|---:|---:|---:|
+| Primary: 2,931 slices with QC | 212/233 (90.99%) | 0.9073 | 2,688/2,931 (91.71%) |
+| [Patient-level epoch selection](sensitivity_results/epoch_selection/pooled_patient_metrics.csv) | 210/233 (90.13%) | 0.8992 | 2,662/2,931 (90.82%) |
+| [Reinstate slices at evaluation only](sensitivity_results/qc_frozen/metrics.csv) | 212/233 (90.99%) | 0.9073 | 2,788/3,064 (90.99%) |
+| [Retrain with all slices](sensitivity_results/qc_retraining/pooled_oof_metrics.csv) | 212/233 (90.99%) | 0.9097 | 2,737/3,064 (89.33%) |
+
+### Which validation score selects the epoch?
+
+Both rules use the same validation probabilities. The alternative averages softmax probabilities within each patient before computing patient-level macro F1. The selected epoch changed in 23/25 inner folds and the median duration changed in all five outer folds. The two rules use checkpoints from a shared fresh training trajectory per outer fold. The slice-selected replay reproduced the archived patient classifications.
+
+The original rule alone was correct for eight patients and the patient rule alone for six (two-sided exact McNemar p = 0.7905). For patient minus slice selection, the accuracy difference was −0.86 percentage points (paired 95% interval −3.86 to 2.58), and the macro F1 difference was −0.0081 (−0.0390 to 0.0257). The 2,000 paired bootstrap resamples were stratified by reference class and conditional on saved predictions. Both intervals span changes in either direction.
+
+[Epoch choices and correlations](sensitivity_results/summary/epoch_choices.csv) · [Validation curves, 25 fits × 50 epochs](sensitivity_results/summary/validation_f1.csv) · [Locked refit plan](sensitivity_results/epoch_selection/locked_epoch_plan.json) · [Paired intervals](sensitivity_results/epoch_selection/paired_patient_comparison.json)
+
+### What changed when we restored 133 slices?
+
+We retained the original automatic cropping in both checks. Manual QC had excluded 116/1,426 glioma, 7/708 meningioma and 10/930 pituitary slices across 56 patients. The 2,931 retained crops were reused. The 133 reinstated slices were reconstructed from their original MATLAB files.
+
+- **Frozen refits:** Each patient's held-out model scored the additional slices at evaluation only. All 233 patient predictions stayed the same. The models classified 100/133 reinstated slices correctly.
+- **Full retraining:** All 3,064 slices followed their patients through development, validation and testing. Nine patients were correct only under the primary protocol and nine only after retraining (exact McNemar p = 1.0000). One additional patient changed between incorrect classes. Glioma recall fell from 92.13% to 87.64%, meningioma recall rose from 84.15% to 90.24%, and pituitary recall fell from 98.39% to 96.77%. The retrained models correctly classified 2,624/2,931 shared slices and 113/133 reinstated slices.
+
+Equal overall accuracy does not establish equivalence or rule out selection bias. Slice-level comparisons are descriptive because slices cluster within patients.
+
+[QC by class](sensitivity_results/summary/qc_by_class.csv) · [Common and reinstated slices](sensitivity_results/summary/qc_slice_counts.csv) · [Paired patient outcomes](sensitivity_results/summary/paired_tests.csv) · [Retrained class metrics](sensitivity_results/qc_retraining/patient_per_class_metrics.csv)
 
 ## ⏱️ Desktop GPU benchmark
 
@@ -80,6 +116,34 @@ jupyter lab DSSE_Net_Nested_CV.ipynb
 - **Retrain.** In a separate working copy, run **Imports**, **Load the archived data and splits for a new experiment**, and Sections 10–17 in order. Enable `RUN_WITH_RESIDUAL_CONTROL` in Section 17 to start 25 inner fits and five refits. All training gates start disabled. Defaults are Adam, learning rate `0.001`, weight decay `0.0001`, batch size 32, and 50 inner epochs. Rotations within ±20° and independent horizontal and vertical flips with probability 0.5 apply only during training. Sections 18–22 cover ablations and baseline training.
 - **Generate Grad-CAM.** Prepare the crops with `python prepare_data.py --canonical-only`, then extract the matching final-refit archive at the repository root. Run `python gradcam_oof.py --slice 49 --output generated/gradcam/49.png`. The script finds the slice’s held-out refit and uses the last depthwise convolution for the pooled patient prediction and, when different, the reference class. The display rotation applies to both MRI and overlays. Grad-CAM visualizes model activations.
 - **Rerun the benchmark.** With CUDA, the prepared crops, and the four models’ five matching outer-fold refits at their original run paths, run `python benchmark_inference.py --output-dir generated/benchmark`. Baseline refits can be produced using the from-scratch notebook sections. New machine measurements are written separately from the archived records.
+
+### Reproduce the sensitivity analyses
+
+**Browse saved results first.** Open [Epoch selection](DSSE_Net_Epoch_Selection_5x5.ipynb) or [Manual QC](DSSE_Net_No_QC_5x5.ipynb) in Jupyter from the repository root. The notebooks display the [compact archive](sensitivity_results) with training and preflight disabled. The aggregate files contain no patient identifiers. Fold indices in the CSV files start at zero.
+
+**Prepare inputs for local runs.** Use the environment above and run `python prepare_data.py` with all 3,064 original MATLAB files. Epoch selection requires the full fold views. Training requires CUDA. For the evaluation-only check, extract the five residual refits described under **Checkpoints and citation**. The default commands below verify the training inputs or print inference options.
+
+~~~sh
+python compare_epoch_selection.py
+python train_res_no_qc.py
+python evaluate_qc_reintroduction.py --help
+~~~
+
+**Optional compute.** The first two commands below start separate training experiments. The third runs inference with existing weights. Use the default names in a fresh working copy to reproduce the directory layout. To keep multiple experiments, pass `--run-name` to the training scripts or `--output` with a new directory to the frozen evaluation.
+
+~~~sh
+python compare_epoch_selection.py --train
+python train_res_no_qc.py --train
+python evaluate_qc_reintroduction.py
+~~~
+
+| Runner | Local default output under `generated/` |
+|---|---|
+| [compare_epoch_selection.py](compare_epoch_selection.py) | `epoch_selection_comparison/res_epoch_selection_v1/` |
+| [evaluate_qc_reintroduction.py](evaluate_qc_reintroduction.py) | `qc_reintroduction_frozen/` |
+| [train_res_no_qc.py](train_res_no_qc.py) | `res_no_qc_nested_cv/res_no_qc_v1/` |
+
+**Recompute aggregate comparisons.** After all three default runs, `python summarize_sensitivity.py` pairs the saved OOF records by patient, checks labels and folds, computes two-sided exact McNemar tests, and summarizes slice subsets and inner histories in `generated/sensitivity_summary/`. Compare these five CSVs with [the public summaries](sensitivity_results/summary). The public archive also includes selected aggregate CSVs and JSON protocols from the three run folders. Each row of `paired_tests.csv` compares the primary protocol with the named alternative. For the slice scores of the selection comparison, count correct predictions in the local `slice_selected_oof_slices.csv` and `patient_selected_oof_slices.csv` files. Local runs, individual sensitivity predictions, MRI files and weights remain under ignored paths. The `generated/` directory is private working storage. GitHub browser uploads bypass `.gitignore`, so upload only the intended files.
 
 ## 📦 Checkpoints and citation
 

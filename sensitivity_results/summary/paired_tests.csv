@@ -1,0 +1,4 @@
+alternative,both_correct,primary_only_correct,alternative_only_correct,both_wrong,changed_predictions,exact_mcnemar_p
+patient_epoch_selection,204,8,6,15,17,0.79052734375
+frozen_reintroduction,212,0,0,21,0,1.0
+full_retraining,203,9,9,12,19,1.0

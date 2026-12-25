@@ -1,0 +1,57 @@
+{
+  "architecture": "DSSE-Net with residual connections",
+  "augmentation": {
+    "application": "on_the_fly_training_only",
+    "batch_size": 32,
+    "class_to_index": {
+      "glioma": 1,
+      "meningioma": 0,
+      "pituitary": 2
+    },
+    "horizontal_flip_probability": 0.5,
+    "input_size": [
+      1,
+      224,
+      224
+    ],
+    "outer_test_random_augmentation": false,
+    "random_rotation_degrees": [
+      -20,
+      20
+    ],
+    "validation_random_augmentation": false,
+    "vertical_flip_probability": 0.5
+  },
+  "crop_config_sha256": "a240fed604b98ac9d65e72c916307a01207740c22cea1ecd7f54acdc59691f29",
+  "cuda": "12.8",
+  "cudnn": 90701,
+  "dataset_images": 3064,
+  "dataset_patients": 233,
+  "device": "NVIDIA GeForce RTX 5080",
+  "epoch_selection": "earliest maximum slice-level validation macro F1; median of five inner epochs",
+  "input_preprocessing_counts": {
+    "archived_crop": 2931,
+    "recreated_auto_crop": 133
+  },
+  "manual_exclusions": 0,
+  "notebook_sha256": "56c7296475f43662ecd470bc22624c4f7b982511de01da7a6183246690589826",
+  "patient_partitions": "archived stratified 5x5 nested cross-validation",
+  "runner_sha256": "3d34dd1a14b9a367924a19acc1b3163c775f943587464faa2b1f2f180275ce72",
+  "split_assignment_sha256": "554d062a5bd78bc4c2e014e2d53f44d4f5aeb243d2a52a61302bdb90a75d8ea3",
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128",
+  "training_config": {
+    "batch_size": 32,
+    "epochs": 50,
+    "input_cohort_sha256": "c0d2a6cc500205967fae996a61ac1abeacf8d58ecbe042581c5ac03d2f3f9f74",
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "monitor": "macro_f1",
+    "name": "paper_default",
+    "optimizer": "Adam",
+    "qc_policy": "no_slice_exclusions",
+    "reproducibility_revision": "cublas_workspace_4096_8_v1",
+    "weight_decay": 0.0001
+  },
+  "training_initialization": "from scratch"
+}

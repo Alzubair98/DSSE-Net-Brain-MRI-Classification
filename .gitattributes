@@ -1,0 +1,4 @@
+# Preserve byte hashes recorded by the two sensitivity protocols.
+/compare_epoch_selection.py text eol=lf
+/train_res_no_qc.py text eol=lf
+/DSSE_Net_Nested_CV.ipynb text eol=lf

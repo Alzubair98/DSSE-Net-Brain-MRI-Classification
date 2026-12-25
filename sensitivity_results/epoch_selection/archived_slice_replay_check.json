@@ -1,0 +1,21 @@
+{
+  "archived_slice_selected": {
+    "accuracy": 0.9098712446351931,
+    "balanced_accuracy": 0.9155608989942744,
+    "macro_f1": 0.9072595388144106,
+    "n": 233,
+    "recall_glioma": 0.9213483146067416,
+    "recall_meningioma": 0.8414634146341463,
+    "recall_pituitary": 0.9838709677419355
+  },
+  "changed_patient_predictions": 0,
+  "rerun_slice_selected": {
+    "accuracy": 0.9098712446351931,
+    "balanced_accuracy": 0.9155608989942744,
+    "macro_f1": 0.9072595388144106,
+    "n": 233,
+    "recall_glioma": 0.9213483146067416,
+    "recall_meningioma": 0.8414634146341463,
+    "recall_pituitary": 0.9838709677419355
+  }
+}

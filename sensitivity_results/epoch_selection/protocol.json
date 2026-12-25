@@ -1,0 +1,31 @@
+{
+  "comparison_code_sha256": "f9dfe14670111fd36655e27b959d2cda65da642770002b1940a70287c34132c4",
+  "configuration": {
+    "batch_size": 32,
+    "epochs": 50,
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "monitor": "macro_f1",
+    "name": "paper_default",
+    "optimizer": "Adam",
+    "reproducibility_revision": "cublas_workspace_4096_8_v1",
+    "weight_decay": 0.0001
+  },
+  "crop_sha256": "a240fed604b98ac9d65e72c916307a01207740c22cea1ecd7f54acdc59691f29",
+  "device": "NVIDIA GeForce RTX 5080",
+  "rules": [
+    "slice",
+    "patient"
+  ],
+  "split_sha256": "554d062a5bd78bc4c2e014e2d53f44d4f5aeb243d2a52a61302bdb90a75d8ea3",
+  "training_notebook_sha256": "56c7296475f43662ecd470bc22624c4f7b982511de01da7a6183246690589826",
+  "versions": {
+    "cuda": "12.8",
+    "cudnn": 90701,
+    "numpy": "2.2.6",
+    "pandas": "2.3.2",
+    "scikit_learn": "1.7.1",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128"
+  }
+}

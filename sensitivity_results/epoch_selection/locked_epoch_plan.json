@@ -1,0 +1,101 @@
+{
+  "chosen_before_outer_evaluation": true,
+  "folds": [
+    {
+      "outer_fold": 0,
+      "patient_inner_epochs": [
+        39,
+        34,
+        43,
+        44,
+        25
+      ],
+      "patient_refit_epochs": 39,
+      "slice_inner_epochs": [
+        28,
+        33,
+        44,
+        47,
+        50
+      ],
+      "slice_refit_epochs": 44
+    },
+    {
+      "outer_fold": 1,
+      "patient_inner_epochs": [
+        38,
+        24,
+        23,
+        37,
+        26
+      ],
+      "patient_refit_epochs": 26,
+      "slice_inner_epochs": [
+        50,
+        30,
+        34,
+        42,
+        38
+      ],
+      "slice_refit_epochs": 38
+    },
+    {
+      "outer_fold": 2,
+      "patient_inner_epochs": [
+        49,
+        30,
+        38,
+        43,
+        47
+      ],
+      "patient_refit_epochs": 43,
+      "slice_inner_epochs": [
+        47,
+        31,
+        39,
+        43,
+        31
+      ],
+      "slice_refit_epochs": 39
+    },
+    {
+      "outer_fold": 3,
+      "patient_inner_epochs": [
+        28,
+        13,
+        43,
+        22,
+        43
+      ],
+      "patient_refit_epochs": 28,
+      "slice_inner_epochs": [
+        38,
+        47,
+        27,
+        33,
+        45
+      ],
+      "slice_refit_epochs": 38
+    },
+    {
+      "outer_fold": 4,
+      "patient_inner_epochs": [
+        34,
+        33,
+        35,
+        29,
+        48
+      ],
+      "patient_refit_epochs": 34,
+      "slice_inner_epochs": [
+        34,
+        45,
+        49,
+        38,
+        49
+      ],
+      "slice_refit_epochs": 45
+    }
+  ],
+  "tie_rule": "earliest_epoch"
+}

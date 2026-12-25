@@ -178,12 +178,22 @@ def prepare(project: Path, raw_dir: Path, *, canonical_only: bool) -> None:
         write_png_if_missing(path, crop)
         patient_images[row.patient_id].append(path)
     if not canonical_only:
+        # The epoch-selection runner checks this marker before reading fold views.
+        split = json.loads((artifacts / "split_config.json").read_text(encoding="utf-8"))
+        crop = json.loads((artifacts / "cropping_config.json").read_text(encoding="utf-8"))
+        marker = cropped_root / "split_and_crop_sha256.txt"
+        signature = f"{split['assignment_sha256']}:{crop['config_sha256']}"
+        if marker.exists() and marker.read_text(encoding="utf-8").strip() != signature:
+            raise ValueError("The existing folds belong to a different split or crop configuration.")
         count = materialize(patient_images, outer.groupby(["outer_fold", "role"]), cropped_root,
                             {"development": "train", "outer_test": "test"})
         count += materialize(
             patient_images, inner.groupby(["outer_fold", "inner_fold", "role"]), cropped_root,
             {"inner_train": "train", "inner_tune": "validation"},
         )
+        if not marker.exists():
+            with marker.open("x", encoding="utf-8") as stream:
+                stream.write(signature + "\n")
         print(f"Created {count:,} missing entries in the archived fold views.")
     print("Prepared 3,064 full-frame images and 2,931 retained crops for 233 patients.")
 

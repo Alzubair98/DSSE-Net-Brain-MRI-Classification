@@ -1,0 +1,35 @@
+{
+  "protocol": "fixed-checkpoint patient-disjoint test-time QC sensitivity",
+  "training": false,
+  "split_assignment_sha256": "554d062a5bd78bc4c2e014e2d53f44d4f5aeb243d2a52a61302bdb90a75d8ea3",
+  "crop_config_sha256": "a240fed604b98ac9d65e72c916307a01207740c22cea1ecd7f54acdc59691f29",
+  "device": "cuda",
+  "retained_prediction_max_abs_diff_from_archive": 1.1102230246251565e-16,
+  "preprocessing_counts": {
+    "archived_crop": 2931,
+    "recreated_auto_crop": 133
+  },
+  "comparand": "all 3064 slices minus the retained 2931, same pretrained fold refits",
+  "patients_with_reintroduced_slices": 56,
+  "affected_correct_retained": 52,
+  "affected_correct_all": 52,
+  "changed_patient_predictions": 0,
+  "correct_only_without_exclusions": 0,
+  "correct_only_with_exclusions": 0,
+  "changed_predictions_by_true_class": {
+    "meningioma": 0,
+    "glioma": 0,
+    "pituitary": 0
+  },
+  "accuracy_delta": 0.0,
+  "accuracy_delta_ci95": [
+    0.0,
+    0.0
+  ],
+  "macro_f1_delta": 0.0,
+  "macro_f1_delta_ci95": [
+    0.0,
+    0.0
+  ],
+  "interval_method": "2000 paired patient bootstrap resamples stratified by true class, conditional on the saved predictions"
+}

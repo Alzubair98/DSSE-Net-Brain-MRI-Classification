@@ -1,0 +1,5 @@
+run,subset,slices,correct,accuracy
+frozen,shared,2931,2688,0.917093142272262
+frozen,reinstated,133,100,0.7518796992481203
+retrained,shared,2931,2624,0.8952575912657796
+retrained,reinstated,133,113,0.849624060150376

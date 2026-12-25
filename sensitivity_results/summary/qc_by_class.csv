@@ -1,0 +1,4 @@
+class,total_slices,excluded_slices,patients,affected,correct_affected,correct_unaffected
+glioma,1426,116,89,42,39,43
+meningioma,708,7,82,7,6,63
+pituitary,930,10,62,7,7,54
